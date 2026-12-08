@@ -1,99 +1,125 @@
 # .NET native assets lab
 
-Synthetic NuGet packages and cross-platform experiments that record what the **stock** .NET SDK
+Synthetic NuGet packages and committed scenario projects that record what the **stock** .NET SDK
 does with `runtimes/<rid>/native/*` package assets during restore, build, run and publish.
 
-No SkiaSharp source code or binaries are included. Fixture packages are built locally on each
-machine into `artifacts/feed` and are never published.
+No SkiaSharp source or binaries are included. Packages are packed locally into `artifacts/feed`
+and are never published.
 
-The first goal is an observed baseline (stock SDK, no policy changes). Later iterations can try
-host-only natives for ordinary build/run, explicit RIDs for deployment, preserved portable
-publish, and optional multi-platform portable output, then compare against this baseline.
+Everything that defines an experiment is committed and reviewable: package projects, C sources and
+marker files, one app project per scenario, `NuGet.config`, `global.json`, `Directory.Build.*` and
+the expected results. `eng/lab.py` only packs, builds, runs and compares. It never creates or edits
+anything under `packages/` or `scenarios/`.
 
-## Fixture packages (version 1.0.0, built by `eng/lab.py packages`)
+## Layout
 
-| package | contents | purpose |
-|---|---|---|
-| `Lab.Native.Core` | `lib/net10.0/Lab.Native.Core.dll` (P/Invokes `labnative`), depends on `Lab.Native.Runtime` | managed core with a native dependency |
-| `Lab.Native.Runtime` | `runtimes/{win-x64,win-arm64,linux-x64,linux-arm64,linux-musl-x64,osx}/native/(lib)labnative.*` | regular native payload. **Only `osx`** (no `osx-arm64`), so macOS exercises RID fallback |
-| `Lab.Native.Runtime.Alternate` | the same native paths with different bytes | alternate same-path provenance (like a "NoDependencies" variant) |
-| `Lab.Unrelated` | managed dll + `runtimes/{win-x64,linux-x64,osx-x64,osx-arm64}/native/(lib)labunrelated.*` | unrelated package to prove noninterference of future scoped filters |
-
-On each host, the folder that serves the host RID contains a **real** shared library compiled from
-a generated one-line C file (`cc`/`cl`); the exported function returns an identity string such as
-`Lab.Native.Runtime|osx|real|built-on-osx-arm64`. Every other RID folder contains a text
-**marker** with the same file name. Markers only prove *selection/copying*; they are never
-counted as a native load. Load success is shown only by the app's probe output.
-
-`artifacts/package-manifest.json` hashes every nupkg entry. Reports attribute every output native
-file to `package:path` **by SHA-256**, not by filename.
-
-## Cases (`eng/lab.py run`)
-
-Each case runs in its own copy of `fixtures/app` (`artifacts/work/<case>`). Project-level settings
-are written to `Lab.Scenario.props`. `H` is the host RID and `F` is a cross target (`osx-arm64`, or
-`linux-x64` on macOS). Cross outputs are never executed.
-
-| case | what it does |
-|---|---|
-| `build-no-rid` | `dotnet build` |
-| `run-no-rid` | `dotnet run` (genuine host load from the portable layout) |
-| `publish-portable` | `dotnet publish -p:UseAppHost=false`, then `dotnet ConsoleApp.dll` |
-| `build-rid-project` | `<RuntimeIdentifier>H</RuntimeIdentifier>`, build + run apphost |
-| `build-rids-plural` | `<RuntimeIdentifiers>H;F</RuntimeIdentifiers>`, build + run |
-| `publish-rids-plural` | same project, `dotnet publish -p:UseAppHost=false` (does publish fan out?) |
-| `publish-rid-host` | `dotnet publish -r H` (framework-dependent), run apphost |
-| `publish-self-contained` | `dotnet publish -r H --self-contained`, run apphost |
-| `publish-rid-each` | separate `publish -r H -o out/host` and `publish -r F -o out/cross` |
-| `publish-cli-override` | project RID `H`, `dotnet publish -r F` |
-| `build-cross` | `dotnet build -r F` |
-| `sequential-stale` | build, `publish -p:UseAppHost=false -o pub`, then `publish -r H -o pub` (stale assets) |
-| `restore-isolated-default` | isolated `NUGET_PACKAGES`; records the downloaded package set |
-| `restore-isolated-exclude-native` | isolated cache; `Lab.Native.Core` with `ExcludeAssets="native"` |
-| `alternate-same-path` | references both `Lab.Native.Runtime` and `.Alternate` |
-
-Expectations are labelled by source:
-
-- **prior-confirmed** - previously observed on SDK 10.0.401 (no RID or plural `RuntimeIdentifiers`
-  copies every native variant; singular RID and `publish -r` select one; `ExcludeAssets=native`
-  doesn't prevent the transitive download).
-- **lab-hypothesis** - stock behavior expected but not previously confirmed.
-- **observe-only** cases have no expectation; the report shows what happened.
-
-A mismatch, or an unexpected non-zero exit code, makes the run fail.
-
-## Run locally
-
-Prerequisites: the SDK pinned in `global.json`, Python 3.9+, and a C compiler (`cc` on
-Linux/macOS; on Windows `cl` from a VS developer prompt, `clang`, or `gcc`).
-
-```sh
-python eng/lab.py packages        # build host natives + fixture nupkgs
-python eng/lab.py run             # all cases
-python eng/lab.py run build-no-rid publish-rid-host   # selected cases
+```
+global.json                    SDK pin (10.0.405, rollForward disabled)
+NuGet.config                   <clear/>; Lab.* -> artifacts/feed, everything else -> nuget.org v2
+packages/                      fixture package projects (version 1.0.0)
+  native/lab.h                 shared C helper; the variant string comes from compiler macros
+  Lab.Main/                    managed API (P/Invokes labnative); depends on Lab.Native + Lab.Sibling
+  Lab.Native/                  regular natives: win-x64/arm64/x86, linux-x64/arm64,
+                               linux-musl-x64/arm64, linux-bionic-arm64, osx
+  Lab.Native.NoDeps/           same file names and paths, different bytes (linux-x64/arm64, linux-musl-x64)
+  Lab.Sibling/                 a second native library that is never overridden (HarfBuzz analogue)
+  Lab.Unrelated/               unrelated package (osx-x64 + osx-arm64, win-x64, linux-x64, linux-musl-x64)
+scenarios/
+  Directory.Build.props        output under artifacts/scenarios/<version>/<name>/; links Shared/*.cs
+  Directory.Build.targets      appends effective RID/SelfContained/UseAppHost/paths to obj/lab-effective.txt
+  Shared/LabProbe.cs           calls each native, finds the loaded module path, prints LAB-RESULT {json}
+  <name>/<name>.csproj         the scenario app; RID properties are written in the project
+  <name>/scenario.json         title, commands ({host} = host RID, {cross} = a RID the host can't run), claims
+  <name>/expected/<host>.json  committed expected observation per host RID
+eng/lab.py                     read-only runner
 ```
 
-The generated `NuGet.config` files clear inherited sources, disabled sources and source mappings.
-`Lab.*` maps to the local feed, and everything else maps to nuget.org through the v2 endpoint
-(`https://www.nuget.org/api/v2/`), which is needed for apphost/runtime packs. Most cases share
-`artifacts/nuget-packages`, which is recreated whenever packages are rebuilt. Only the
-`restore-isolated-*` cases use a clean per-case cache because they measure downloads.
+### Real libraries vs markers
 
-## Outputs
+When packing, the folder that serves the packing host gets a **real** shared library compiled from
+the package's C source (`cc` on Linux/macOS, `cl` on Windows). Every other `runtimes/<rid>/native`
+file is a committed text **marker**. A marker only proves selection or copying. A native counts as
+loaded only when the probe in the running app reports it.
 
-`artifacts/results/<host-rid>/`:
+`artifacts/feed/manifest.json` hashes every package entry. Every native in an output is attributed
+to `Package:path (real|marker)` **by SHA-256**, not by file name.
 
-- `report.md` - summary table + per-case details (effective RID/RIDs, SelfContained, UseAppHost,
-  exit codes, output file/byte counts, native bytes, every native with provenance + hash, deps.json
-  native entries, probe results, restored packages)
-- `report.json` and `cases/<case>.json` - machine-readable versions
-- `binlogs/*.binlog`, `logs/*.log` - one per command
-- `package-manifest.json` - nupkg entry hashes
+## Scenarios
 
-CI (`.github/workflows/desktop-baseline.yml`) runs on `ubuntu-latest`, `windows-latest` and
-`macos-latest`, writes the summary table to the job summary, and uploads `results-<os>` artifacts.
+| scenario | command(s) |
+|---|---|
+| `build-no-rid` | `dotnet build` |
+| `run-no-rid` | `dotnet run` |
+| `publish-portable` | `dotnet publish -p:UseAppHost=false` |
+| `build-rid-project` | `<RuntimeIdentifier>` = host in the project, `dotnet build` |
+| `build-rids-plural` | `<RuntimeIdentifiers>` = host;cross, `dotnet build` |
+| `publish-rids-plural` | same, `dotnet publish -p:UseAppHost=false` (one shared output) |
+| `publish-rid-host` | `dotnet publish -r <host>` |
+| `publish-self-contained` | `dotnet publish -r <host> --self-contained` |
+| `publish-rid-each` | `dotnet publish -r <host>` then `-r <cross>` (separate folders) |
+| `publish-rid-target` | committed `LabPublishPerRid` target: one inner publish per `RuntimeIdentifiers` entry |
+| `publish-cli-override` | project RID = host, `dotnet publish -r <cross>` |
+| `build-cross` | `dotnet build -r <cross>` |
+| `publish-linux-x64` / `-linux-musl-x64` / `-linux-bionic-arm64` | `dotnet publish -r <rid>` |
+| `sequential-stale` | build, portable publish to `pub/`, then `publish -r <host>` to the same `pub/` |
+| `exclude-native` | `Lab.Main` with `ExcludeAssets="native"` |
+| `nodeps-direct-after` / `-before` | `Lab.Main` and `Lab.Native.NoDeps`, in both reference orders |
+| `nodeps-transitive` | app -> `Lib/Lib.csproj` -> `Lab.Main` + `Lab.Native.NoDeps` |
 
-## Deferred
+For every Build/Publish output the runner records the effective properties, the native files with
+their provenance, the `runtimes/` folders, the `deps.json` native entries and whether the .NET
+runtime is included. Outputs the host can run (RID empty or equal to the host) are launched **from
+that folder**: with the apphost and with `dotnet LabApp.dll` (framework-dependent only). The runner
+records which file each native was loaded from and its provenance. Cross-RID outputs are marked
+`not-runnable` and only file-checked.
 
-Android, Mac Catalyst and other workload targets, .NET 11 comparisons, and any custom
-asset-selection policy or `runtime.json` work are deferred until this baseline is agreed.
+Output byte and native-byte sizes and lab package download bytes are recorded under `metrics` but
+are not compared, because host-compiled library sizes differ per runner.
+
+## Run everything
+
+Prerequisites: the SDK in `global.json`, Python 3.9+, and a C compiler (on Windows, run from a
+VS developer prompt).
+
+```sh
+python3 eng/lab.py packages                      # pack into artifacts/feed + manifest
+python3 eng/lab.py run                           # all scenarios, compare with expected/<host>.json
+python3 eng/lab.py run build-no-rid nodeps-transitive
+```
+
+Results go to `artifacts/results/stock/<host>/`: `report.md`, `observed/<name>.json` and
+`logs/<name>/*.binlog|.log`. Any mismatch exits non-zero. A scenario without an expected file for the host is reported as
+`no-baseline` and does not fail.
+A new or changed baseline is adopted by copying `observed/<name>.json` to
+`scenarios/<name>/expected/<host>.json` after review.
+
+## Run one scenario with plain `dotnet`
+
+```sh
+# 1. Pack the fixture packages (once, and again after any package change)
+dotnet pack packages/Lab.Packages.slnx -c Release -o artifacts/feed
+rm -rf artifacts/nuget-packages/lab.*        # drop cached copies of the old 1.0.0 packages
+
+# 2. Run the scenario's commands from scenario.json, e.g. publish-rid-host on Apple silicon
+dotnet publish scenarios/publish-rid-host/publish-rid-host.csproj -r osx-arm64
+
+# 3. Run the output from its own folder; the probe prints which native it loaded
+artifacts/scenarios/1.0.0/publish-rid-host/bin/Release/net10.0/osx-arm64/publish/LabApp
+dotnet artifacts/scenarios/1.0.0/publish-rid-host/bin/Release/net10.0/osx-arm64/publish/LabApp.dll
+```
+
+Use `dotnet run --project scenarios/run-no-rid/run-no-rid.csproj` for the `dotnet run` case.
+`NuGet.config` clears inherited sources, disabled sources and source mappings, and sends everything
+except `Lab.*` to nuget.org through the v2 endpoint (`https://www.nuget.org/api/v2/`).
+
+## CI
+
+`.github/workflows/desktop-baseline.yml` runs on `ubuntu-latest`, `windows-latest` and
+`macos-latest`, plus an Alpine (`linux-musl-x64`) job that packs and runs inside
+`mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25`. Each job writes its report to the job summary
+and uploads `results-<os>`.
+
+## Next
+
+Package-owned output filtering prototypes (static RID table vs SDK RID tasks), per-RID package
+experiments, and Web/WinForms/Android app scenarios.

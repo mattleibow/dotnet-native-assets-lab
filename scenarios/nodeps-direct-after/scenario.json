@@ -1,0 +1,19 @@
+{
+  "title": "NoDeps referenced directly (after Lab.Main)",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish",
+      "-r",
+      "{host}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "With two same-path natives the SDK keeps one and drops the other without a warning."
+    }
+  ]
+}

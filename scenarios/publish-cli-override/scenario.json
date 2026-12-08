@@ -1,0 +1,16 @@
+{
+  "title": "publish -r overrides the project RID",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "{cross}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "CLI -r wins over the project RID; only the target's variant is copied."
+    }
+  ]
+}

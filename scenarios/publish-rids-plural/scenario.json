@@ -1,0 +1,15 @@
+{
+  "title": "Multi-RID shared output: publish with plural RuntimeIdentifiers",
+  "steps": [
+    [
+      "publish",
+      "-p:UseAppHost=false"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "Publish does not enumerate RuntimeIdentifiers: one portable output with every variant, not only the listed RIDs."
+    }
+  ]
+}

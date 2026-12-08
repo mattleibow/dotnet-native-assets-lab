@@ -1,0 +1,25 @@
+<Project>
+  <!-- Records effective values after every Build/Publish (one block per invocation, inner per-RID
+       publishes included) so the runner knows which RID was used and where the output went. -->
+  <Target Name="_LabRecordBuild" AfterTargets="Build" DependsOnTargets="_LabCompute">
+    <WriteLinesToFile File="$(BaseIntermediateOutputPath)lab-effective.txt" Lines="target=Build;@(_LabLine);---" />
+  </Target>
+  <Target Name="_LabRecordPublish" AfterTargets="Publish" DependsOnTargets="_LabCompute">
+    <WriteLinesToFile File="$(BaseIntermediateOutputPath)lab-effective.txt" Lines="target=Publish;@(_LabLine);---" />
+  </Target>
+  <Target Name="_LabCompute">
+    <ItemGroup>
+      <_LabLine Remove="@(_LabLine)" />
+      <_LabLine Include="Configuration=$(Configuration)" />
+      <_LabLine Include="RuntimeIdentifier=$(RuntimeIdentifier)" />
+      <_LabLine Include="RuntimeIdentifiers=$(RuntimeIdentifiers.Replace('%3B', ','))" />
+      <_LabLine Include="SelfContained=$(SelfContained)" />
+      <_LabLine Include="UseAppHost=$(UseAppHost)" />
+      <_LabLine Include="PlatformTarget=$(PlatformTarget)" />
+      <_LabLine Include="NETCoreSdkRuntimeIdentifier=$(NETCoreSdkRuntimeIdentifier)" />
+      <_LabLine Include="NETCoreSdkVersion=$(NETCoreSdkVersion)" />
+      <_LabLine Include="OutDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))" />
+      <_LabLine Include="PublishDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))" />
+    </ItemGroup>
+  </Target>
+</Project>

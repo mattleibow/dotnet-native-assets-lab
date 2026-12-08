@@ -1,0 +1,16 @@
+{
+  "title": "publish -r <host>",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "{host}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "publish -r selects only the target RID's variant."
+    }
+  ]
+}

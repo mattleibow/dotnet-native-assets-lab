@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Regular natives (SkiaSharp.NativeAssets.* analogue): runtimes/<rid>/native/labnative only. -->
+  <PropertyGroup>
+    <LabNativeOnly>true</LabNativeOnly>
+    <LabNativeSource>native/labnative.c</LabNativeSource>
+  </PropertyGroup>
+</Project>

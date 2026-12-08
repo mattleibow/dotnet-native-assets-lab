@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Library that brings Lab.Main and the NoDeps override; the app references only this project. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+    <AssemblyName>LabLib</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Native.NoDeps" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

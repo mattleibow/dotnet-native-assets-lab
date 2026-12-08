@@ -56,3 +56,31 @@ jobs:
             artifacts/results/
             artifacts/feed/*.nupkg
           if-no-files-found: warn
+
+  alpine:
+    # musl host. JavaScript actions cannot run inside Alpine containers, so the lab runs via docker run.
+    name: alpine (linux-musl-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack and run scenarios in Alpine
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w \
+            -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 -e GITHUB_STEP_SUMMARY=/w/artifacts/summary.md \
+            mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25 \
+            sh -c 'apk add -q python3 gcc musl-dev && mkdir -p artifacts && dotnet --info && python3 eng/lab.py packages && python3 eng/lab.py run'
+
+      - name: Job summary
+        if: always()
+        run: cat artifacts/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-alpine
+          path: |
+            artifacts/results/
+            artifacts/feed/*.nupkg
+          if-no-files-found: warn

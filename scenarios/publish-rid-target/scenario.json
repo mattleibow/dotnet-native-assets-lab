@@ -1,0 +1,17 @@
+{
+  "title": "Multi-RID separate outputs: committed per-RID publish target",
+  "steps": [
+    [
+      "msbuild",
+      "-restore",
+      "-t:LabPublishPerRid",
+      "-p:Configuration=Release"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "Each inner publish behaves like publish -r for that RID."
+    }
+  ]
+}

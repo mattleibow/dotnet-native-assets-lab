@@ -1,0 +1,21 @@
+<Project>
+  <!-- Shared by every scenario app. Scenario-specific RID settings live in each <name>.csproj. -->
+  <PropertyGroup>
+    <LabPackageVersion Condition="'$(LabPackageVersion)' == ''">1.0.0</LabPackageVersion>
+    <LabScenarioArtifacts>$(MSBuildThisFileDirectory)../artifacts/scenarios/$(LabPackageVersion)/$(MSBuildProjectName)/</LabScenarioArtifacts>
+    <BaseOutputPath>$(LabScenarioArtifacts)bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(LabScenarioArtifacts)obj/</BaseIntermediateOutputPath>
+    <!-- A RID the host cannot execute, for cross-target build/publish file checks. -->
+    <LabCrossRid>osx-arm64</LabCrossRid>
+    <LabCrossRid Condition="$([MSBuild]::IsOSPlatform('OSX'))">linux-x64</LabCrossRid>
+    <AssemblyName>LabApp</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Helper libraries (LabLibrary=true) set their own AssemblyName and do not get the probe. -->
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/LabProbe.cs" Link="LabProbe.cs" Condition="'$(LabLibrary)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/Program.cs" Link="Program.cs" Condition="'$(LabLibrary)' != 'true'" />
+  </ItemGroup>
+</Project>

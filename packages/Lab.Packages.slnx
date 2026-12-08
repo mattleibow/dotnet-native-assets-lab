@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Lab.Main/Lab.Main.csproj" />
+  <Project Path="Lab.Native/Lab.Native.csproj" />
+  <Project Path="Lab.Native.NoDeps/Lab.Native.NoDeps.csproj" />
+  <Project Path="Lab.Sibling/Lab.Sibling.csproj" />
+  <Project Path="Lab.Unrelated/Lab.Unrelated.csproj" />
+</Solution>

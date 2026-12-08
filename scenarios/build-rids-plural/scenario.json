@@ -1,0 +1,14 @@
+{
+  "title": "Plural RuntimeIdentifiers build",
+  "steps": [
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "Plural RuntimeIdentifiers alone behave like no RID: every variant is copied."
+    }
+  ]
+}

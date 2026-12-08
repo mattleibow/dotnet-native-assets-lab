@@ -1,0 +1,19 @@
+{
+  "title": "NoDeps via a referenced library project",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish",
+      "-r",
+      "{host}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "Transitive NoDeps behaves the same as a direct reference."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<Project>
+  <!--
+    Packs runtimes/<rid>/native/* from the project folder. Every committed file there is a text marker
+    (not loadable). For the host's own RID folder (exact NETCoreSdkRuntimeIdentifier, else the portable
+    OS folder such as "osx"), the marker is replaced by a real library compiled from native/*.c, so
+    host runs exercise genuine native loading. Packages without a host folder ship markers only.
+  -->
+  <PropertyGroup Condition="'$(LabNativeOnly)' == 'true'">
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(LabNativeSource)' != ''">
+    <_LabSdkRid>$(NETCoreSdkRuntimeIdentifier)</_LabSdkRid>
+    <_LabPortableRid>$(_LabSdkRid.Substring(0, $(_LabSdkRid.IndexOf('-'))))</_LabPortableRid>
+    <LabHostFolder Condition="Exists('runtimes/$(_LabSdkRid)/native')">$(_LabSdkRid)</LabHostFolder>
+    <LabHostFolder Condition="'$(LabHostFolder)' == '' and Exists('runtimes/$(_LabPortableRid)/native')">$(_LabPortableRid)</LabHostFolder>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);LabCompileHostNative</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(LabNativeSource)' != ''">
+    <None Include="runtimes/**/*" Exclude="runtimes/$(LabHostFolder)/**" Condition="'$(LabHostFolder)' != ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)" />
+    <None Include="runtimes/**/*" Condition="'$(LabHostFolder)' == ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)" />
+  </ItemGroup>
+
+  <Target Name="LabCompileHostNative" Condition="'$(LabHostFolder)' != ''">
+    <ItemGroup>
+      <_LabMarker Include="runtimes/$(LabHostFolder)/native/*" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_LabNativeName>@(_LabMarker->'%(Filename)%(Extension)')</_LabNativeName>
+      <_LabNativeDir>$([MSBuild]::NormalizeDirectory('$(IntermediateOutputPath)', 'labnative'))</_LabNativeDir>
+      <_LabNativeOut>$(_LabNativeDir)$(_LabNativeName)</_LabNativeOut>
+      <_LabNativeSrc>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(LabNativeSource)'))</_LabNativeSrc>
+      <LabCC Condition="'$(LabCC)' == ''">cc</LabCC>
+    </PropertyGroup>
+    <MakeDir Directories="$(_LabNativeDir)" />
+    <Exec Condition="$([MSBuild]::IsOSPlatform('Windows'))" Command="cl /nologo /LD /O2 &quot;$(_LabNativeSrc)&quot; /Fe:&quot;$(_LabNativeOut)&quot; /Fo&quot;$(_LabNativeDir)lab.obj&quot;" />
+    <Exec Condition="$([MSBuild]::IsOSPlatform('OSX'))" Command="$(LabCC) -dynamiclib -O2 -o &quot;$(_LabNativeOut)&quot; &quot;$(_LabNativeSrc)&quot;" />
+    <Exec Condition="$([MSBuild]::IsOSPlatform('Linux'))" Command="$(LabCC) -shared -fPIC -O2 -o &quot;$(_LabNativeOut)&quot; &quot;$(_LabNativeSrc)&quot;" />
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(_LabNativeOut)" PackagePath="runtimes/$(LabHostFolder)/native/" />
+    </ItemGroup>
+    <Message Importance="high" Text="$(MSBuildProjectName): compiled host native into runtimes/$(LabHostFolder)/native/$(_LabNativeName)" />
+  </Target>
+</Project>

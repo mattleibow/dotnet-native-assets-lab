@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Sibling library (HarfBuzzSharp analogue): managed + its own natives, never overridden. -->
+  <PropertyGroup>
+    <LabNativeSource>native/labsibling.c</LabNativeSource>
+  </PropertyGroup>
+</Project>

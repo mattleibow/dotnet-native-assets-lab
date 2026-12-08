@@ -1,0 +1,14 @@
+{
+  "title": "RID-less build",
+  "steps": [
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "No RID copies every resolved native variant under runtimes/<rid>/native."
+    }
+  ]
+}

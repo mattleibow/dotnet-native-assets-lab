@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unrelated package referenced directly by apps; filters for Lab.Native must not touch it. -->
+  <PropertyGroup>
+    <LabNativeSource>native/labunrelated.c</LabNativeSource>
+  </PropertyGroup>
+</Project>

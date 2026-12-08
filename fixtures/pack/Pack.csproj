@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Packs a staged .nuspec (NuspecFile/NuspecBasePath are passed by eng/lab.py). -->
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <IncludeBuildOutput>false</IncludeBuildOutput>
-    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
-  </PropertyGroup>
-</Project>

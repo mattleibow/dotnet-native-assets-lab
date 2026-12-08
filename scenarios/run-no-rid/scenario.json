@@ -1,0 +1,14 @@
+{
+  "title": "RID-less dotnet run",
+  "steps": [
+    [
+      "run"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "dotnet run on the host loads the host-compatible native from runtimes/<rid>/native."
+    }
+  ]
+}

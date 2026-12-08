@@ -1,0 +1,16 @@
+{
+  "title": "publish -r linux-x64 (glibc)",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "linux-x64"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "glibc linux-x64 output never contains a musl or bionic variant."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- NoDependencies analogue: same file name under the same runtimes/<rid>/native paths as
+       Lab.Native, for a subset of Linux RIDs only. Not referenced by Lab.Main. -->
+  <PropertyGroup>
+    <LabNativeOnly>true</LabNativeOnly>
+    <LabNativeSource>native/labnative.c</LabNativeSource>
+  </PropertyGroup>
+</Project>

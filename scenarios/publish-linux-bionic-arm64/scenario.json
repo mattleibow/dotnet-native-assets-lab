@@ -1,0 +1,16 @@
+{
+  "title": "publish -r linux-bionic-arm64",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "linux-bionic-arm64"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "linux-bionic-arm64 selects the bionic variant."
+    }
+  ]
+}

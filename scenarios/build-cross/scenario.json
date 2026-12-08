@@ -1,0 +1,16 @@
+{
+  "title": "build -r <cross RID>",
+  "steps": [
+    [
+      "build",
+      "-r",
+      "{cross}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "Cross-RID build selects the target's variant, not the host's."
+    }
+  ]
+}

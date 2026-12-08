@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Managed "main" package (SkiaSharp analogue). Calls labnative; depends on Lab.Native by default
+       and on Lab.Sibling (HarfBuzzSharp analogue). The app needs only a reference to this package. -->
+  <ItemGroup>
+    <ProjectReference Include="../Lab.Native/Lab.Native.csproj" />
+    <ProjectReference Include="../Lab.Sibling/Lab.Sibling.csproj" />
+  </ItemGroup>
+</Project>

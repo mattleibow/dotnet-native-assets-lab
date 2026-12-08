@@ -1,0 +1,23 @@
+{
+  "title": "Sequential build, portable publish, then publish -r into one folder",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish",
+      "-p:UseAppHost=false"
+    ],
+    [
+      "publish",
+      "-r",
+      "{host}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "publish -r into a folder that already has a portable publish leaves stale runtimes/* folders."
+    }
+  ]
+}

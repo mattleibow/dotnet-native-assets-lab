@@ -1,0 +1,14 @@
+{
+  "title": "ExcludeAssets=native on Lab.Main",
+  "steps": [
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "ExcludeAssets=native removes the natives from output but restore still downloads Lab.Native."
+    }
+  ]
+}

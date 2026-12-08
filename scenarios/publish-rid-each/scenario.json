@@ -1,0 +1,21 @@
+{
+  "title": "Multi-RID separate outputs: one `publish -r` per RID",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "{host}"
+    ],
+    [
+      "publish",
+      "-r",
+      "{cross}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "Each per-RID folder contains only its RID's natives."
+    }
+  ]
+}

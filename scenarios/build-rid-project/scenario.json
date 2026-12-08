@@ -1,0 +1,14 @@
+{
+  "title": "Singular RuntimeIdentifier in the project",
+  "steps": [
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "Singular RID selects one variant (with fallback) flattened into the output root."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Self-contained publish for the host",
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "{host}",
+      "--self-contained"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "Self-contained adds the .NET runtime; native selection is the same as framework-dependent -r."
+    }
+  ]
+}

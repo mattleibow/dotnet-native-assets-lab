@@ -1,0 +1,15 @@
+{
+  "title": "Portable (RID-less) publish",
+  "steps": [
+    [
+      "publish",
+      "-p:UseAppHost=false"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "known-sdk10.0.401",
+      "text": "Portable publish keeps every runtimes/<rid>/native variant."
+    }
+  ]
+}
