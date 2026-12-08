@@ -77,7 +77,9 @@ def native_file_name(lib: str, rid: str) -> str:
 
 
 def dotnet_env(cache: Path) -> dict:
-    env = dict(os.environ)
+    # MSVC dev shells export Platform=x64, which MSBuild reads as a global property and
+    # turns into PlatformTarget=x64 (NETSDK1032 for arm64 RIDs). Keep it out of dotnet.
+    env = {k: v for k, v in os.environ.items() if k.lower() != "platform"}
     env.update({
         "NUGET_PACKAGES": str(cache),
         "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
