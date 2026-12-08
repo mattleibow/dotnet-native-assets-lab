@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 20340,
+    "labPackageDownloadBytes": 19750,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/publish-linux-x64/bin/Release/net10.0/linux-x64",
         "nativeBytes": 314,
         "nativeCount": 3,
-        "outputBytes": 118320,
+        "outputBytes": 118853,
         "rid": "linux-x64",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/1.0.0/publish-linux-x64/bin/Release/net10.0/linux-x64/publish",
         "nativeBytes": 314,
         "nativeCount": 3,
-        "outputBytes": 118320,
+        "outputBytes": 118853,
         "rid": "linux-x64",
         "step": 1,
         "target": "Publish"
@@ -44,18 +44,18 @@
           "SelfContained": "false",
           "UseAppHost": "true",
           "depsJsonNatives": [
-            "Lab.Native/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabnative.so",
-            "Lab.Sibling/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabsibling.so",
-            "Lab.Unrelated/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabunrelated.so"
+            "Lab.Native/1.0.0: native runtimes/linux-x64/native/liblabnative.so",
+            "Lab.Sibling/1.0.0: native runtimes/linux-x64/native/liblabsibling.so",
+            "Lab.Unrelated/1.0.0: native runtimes/linux-x64/native/liblabunrelated.so"
           ],
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (target linux-x64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/1.0.0/publish-linux-x64/bin/Release/net10.0/linux-x64",
           "nativeCount": 3,
           "natives": [
-            "liblabnative.so <- Lab.Native:runtimes/linux-x64/native/linux-x64/native/liblabnative.so (marker)",
-            "liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/linux-x64/native/liblabsibling.so (marker)",
-            "liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/linux-x64/native/liblabunrelated.so (marker)"
+            "liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (marker)",
+            "liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (marker)",
+            "liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)"
           ],
           "runtimesFolders": [],
           "target": "Build"
@@ -68,18 +68,18 @@
           "SelfContained": "false",
           "UseAppHost": "true",
           "depsJsonNatives": [
-            "Lab.Native/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabnative.so",
-            "Lab.Sibling/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabsibling.so",
-            "Lab.Unrelated/1.0.0: native runtimes/linux-x64/native/linux-x64/native/liblabunrelated.so"
+            "Lab.Native/1.0.0: native runtimes/linux-x64/native/liblabnative.so",
+            "Lab.Sibling/1.0.0: native runtimes/linux-x64/native/liblabsibling.so",
+            "Lab.Unrelated/1.0.0: native runtimes/linux-x64/native/liblabunrelated.so"
           ],
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (target linux-x64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/1.0.0/publish-linux-x64/bin/Release/net10.0/linux-x64/publish",
           "nativeCount": 3,
           "natives": [
-            "liblabnative.so <- Lab.Native:runtimes/linux-x64/native/linux-x64/native/liblabnative.so (marker)",
-            "liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/linux-x64/native/liblabsibling.so (marker)",
-            "liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/linux-x64/native/liblabunrelated.so (marker)"
+            "liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (marker)",
+            "liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (marker)",
+            "liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)"
           ],
           "runtimesFolders": [],
           "target": "Publish"

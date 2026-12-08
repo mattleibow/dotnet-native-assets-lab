@@ -21,8 +21,8 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(LabNativeSource)' != ''">
-    <None Include="runtimes/**/*" Exclude="runtimes/$(LabHostFolder)/**" Condition="'$(LabHostFolder)' != ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)" />
-    <None Include="runtimes/**/*" Condition="'$(LabHostFolder)' == ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)" />
+    <None Include="runtimes/**/*" Exclude="runtimes/$(LabHostFolder)/**" Condition="'$(LabHostFolder)' != ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="runtimes/**/*" Condition="'$(LabHostFolder)' == ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <Target Name="LabCompileHostNative" Condition="'$(LabHostFolder)' != ''">

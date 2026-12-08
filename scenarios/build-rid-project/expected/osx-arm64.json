@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 20340,
+    "labPackageDownloadBytes": 19750,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/build-rid-project/bin/Debug/net10.0/osx-arm64",
         "nativeBytes": 50440,
         "nativeCount": 3,
-        "outputBytes": 214937,
+        "outputBytes": 215561,
         "rid": "osx-arm64",
         "step": 1,
         "target": "Build"
