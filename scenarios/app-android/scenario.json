@@ -1,5 +1,5 @@
 {
-  "title": "Android app: Debug build and Release publish; natives packed per ABI (no emulator)",
+  "title": "Android app: Debug build, RID-less Release publish, publish -r android-arm64; natives packed per ABI (no emulator)",
   "hosts": [
     "linux-x64"
   ],
@@ -10,12 +10,21 @@
     ],
     [
       "publish"
+    ],
+    [
+      "publish",
+      "-r",
+      "android-arm64"
     ]
   ],
   "claims": [
     {
       "source": "observe-only",
       "text": "Which runtimes/<rid> folders the SDK's RID fallback picks for each Android ABI (android-* -> linux-bionic-* -> linux-*)."
+    },
+    {
+      "source": "observed",
+      "text": "RID-less dotnet publish: Release sets PublishTrimmed/SelfContained, so the SDK's UseDefaultPublishRuntimeIdentifier rule sets RuntimeIdentifier to the host's portable RID (linux-x64) and restore asks for Microsoft.NETCore.App.Runtime.Mono.linux-x64, which nuget.org does not have for 10.0."
     }
   ]
 }

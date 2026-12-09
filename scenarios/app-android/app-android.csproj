@@ -6,6 +6,8 @@
     <TargetFramework>$(LabTargetFramework)-android</TargetFramework>
     <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
     <ApplicationId>com.lab.app</ApplicationId>
+    <!-- The default (project name app-android) is not a valid C# namespace for the generated Resource designer. -->
+    <RootNamespace>LabApp</RootNamespace>
     <LabLibrary>true</LabLibrary>
   </PropertyGroup>
   <ItemGroup>

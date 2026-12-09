@@ -61,6 +61,16 @@ jobs:
             artifacts/feed/*.nupkg
           if-no-files-found: warn
 
+      - name: Upload observed reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-${{ matrix.os }}
+          path: |
+            artifacts/results/*/*/report.md
+            artifacts/results/*/*/observed/
+          if-no-files-found: warn
+
   sdk-compat:
     # The 2.0.0 prototype on other SDKs. Packages are packed with the pinned SDK 10, then global.json is
     # switched to the leg's SDK. Results are labelled sdkN and only the native-set gate applies.
@@ -118,6 +128,16 @@ jobs:
           path: artifacts/results/
           if-no-files-found: warn
 
+      - name: Upload observed reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-sdk${{ matrix.sdk }}-${{ matrix.os }}
+          path: |
+            artifacts/results/*/*/report.md
+            artifacts/results/*/*/observed/
+          if-no-files-found: warn
+
   alpine:
     # musl host. JavaScript actions cannot run inside Alpine containers, so the lab runs via docker run.
     name: alpine (linux-musl-x64)
@@ -144,6 +164,16 @@ jobs:
           path: |
             artifacts/results/
             artifacts/feed/*.nupkg
+          if-no-files-found: warn
+
+      - name: Upload observed reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-alpine
+          path: |
+            artifacts/results/*/*/report.md
+            artifacts/results/*/*/observed/
           if-no-files-found: warn
 
   android:
@@ -185,4 +215,14 @@ jobs:
         with:
           name: results-android
           path: artifacts/results/
+          if-no-files-found: warn
+
+      - name: Upload observed reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-android
+          path: |
+            artifacts/results/*/*/report.md
+            artifacts/results/*/*/observed/
           if-no-files-found: warn
