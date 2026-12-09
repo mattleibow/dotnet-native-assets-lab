@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Restore-order probe: build/Lab.B.AddsRef.props adds a PackageReference. NuGet imports package props
+       through obj/*.nuget.g.props, which exists only after a restore, so the first restore cannot see it. -->
+  <ItemGroup>
+    <None Include="build/Lab.B.AddsRef.props" Pack="true" PackagePath="build/" />
+  </ItemGroup>
+</Project>

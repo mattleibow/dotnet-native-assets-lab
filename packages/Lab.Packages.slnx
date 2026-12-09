@@ -1,7 +1,21 @@
 <Solution>
+  <Project Path="Lab.B.AddsRef/Lab.B.AddsRef.csproj" />
+  <Project Path="Lab.B.Bare/Lab.B.Bare.csproj" />
+  <Project Path="Lab.B.Fallback/Lab.B.Fallback.csproj" />
+  <Project Path="Lab.B.RuntimeJson/Lab.B.RuntimeJson.csproj" />
+  <Project Path="Lab.B.WinGroup/Lab.B.WinGroup.csproj" />
   <Project Path="Lab.Main/Lab.Main.csproj" />
-  <Project Path="Lab.Native/Lab.Native.csproj" />
   <Project Path="Lab.Native.NoDeps/Lab.Native.NoDeps.csproj" />
+  <Project Path="Lab.Native.linux-arm64/Lab.Native.linux-arm64.csproj" />
+  <Project Path="Lab.Native.linux-bionic-arm64/Lab.Native.linux-bionic-arm64.csproj" />
+  <Project Path="Lab.Native.linux-musl-arm64/Lab.Native.linux-musl-arm64.csproj" />
+  <Project Path="Lab.Native.linux-musl-x64/Lab.Native.linux-musl-x64.csproj" />
+  <Project Path="Lab.Native.linux-x64/Lab.Native.linux-x64.csproj" />
+  <Project Path="Lab.Native.osx/Lab.Native.osx.csproj" />
+  <Project Path="Lab.Native.win-arm64/Lab.Native.win-arm64.csproj" />
+  <Project Path="Lab.Native.win-x64/Lab.Native.win-x64.csproj" />
+  <Project Path="Lab.Native.win-x86/Lab.Native.win-x86.csproj" />
+  <Project Path="Lab.Native/Lab.Native.csproj" />
   <Project Path="Lab.Sibling/Lab.Sibling.csproj" />
   <Project Path="Lab.Unrelated/Lab.Unrelated.csproj" />
 </Solution>

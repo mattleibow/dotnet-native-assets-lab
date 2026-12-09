@@ -1,0 +1,46 @@
+{
+  "title": "Track B host-conditioned reference: RID-less build/run, publish -r cross, simulated other-host restore and lock file",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "run"
+    ],
+    [
+      "publish",
+      "-r",
+      "{cross}"
+    ],
+    [
+      "restore",
+      "-p:LabSimulatedSdkRid={cross}",
+      "-p:RestorePackagesWithLockFile=true",
+      "-p:NuGetLockFilePath={out}/packages.lock.json"
+    ],
+    [
+      "build",
+      "--no-restore"
+    ],
+    [
+      "restore",
+      "--locked-mode",
+      "-p:RestorePackagesWithLockFile=true",
+      "-p:NuGetLockFilePath={out}/packages.lock.json"
+    ],
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "Host-conditioned references fix RID-less run and cross -r, but an assets file or lock file restored on another OS (simulated here with LabSimulatedSdkRid) carries the other OS's package."
+    },
+    {
+      "source": "observed",
+      "text": "A lock file written with another host's package fails restore --locked-mode with NU1004; a --no-restore build with that assets file deploys the other host's native and the stale host native is no longer in deps.json, so it does not load."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Track B runtime.json + full-package fallback: same steps as restore-runtimejson",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "run"
+    ],
+    [
+      "build",
+      "-r",
+      "{host}"
+    ],
+    [
+      "publish"
+    ],
+    [
+      "publish",
+      "-r",
+      "{cross}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "With a RID, the per-RID package and the full fallback provide the same native path: which file wins, and whether the SDK reports a conflict."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Track B TFM group: net*-windows app, RID-less build, publish -r win-x64, publish -r win-arm64",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish",
+      "-r",
+      "win-x64"
+    ],
+    [
+      "publish",
+      "-r",
+      "win-arm64"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "A -windows TFM restores only the Windows natives, with no RID, on every OS. On non-Windows hosts the RID-less output runs but has no host native."
+    }
+  ]
+}

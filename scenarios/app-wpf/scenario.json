@@ -1,0 +1,62 @@
+{
+  "title": "WPF app: build, run, publish -r win-x64, publish -r win-arm64",
+  "hosts": [
+    "win-x64"
+  ],
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "run"
+    ],
+    [
+      "publish",
+      "-r",
+      "win-x64"
+    ],
+    [
+      "publish",
+      "-r",
+      "win-arm64"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "A WPF app needs no RID to build and launch on Windows."
+    }
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "win-x64": [
+        [
+          "Lab.Native:win-x64",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:win-x64",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:win-x64",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:win-x64"
+        ],
+        [
+          "Lab.Native:win-x64",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:win-x64"
+        ],
+        [
+          "Lab.Native:win-arm64"
+        ],
+        [
+          "Lab.Native:win-arm64"
+        ]
+      ]
+    }
+  }
+}

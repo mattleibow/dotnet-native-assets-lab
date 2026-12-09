@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: runtime.json per-RID packages plus a plain dependency on the full Lab.Native (fallback for RID-less builds). Both ship runtimes/<rid>/native/labnative at the same path. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <DefineConstants>$(DefineConstants);LAB_TRACK_B</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.Fallback" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

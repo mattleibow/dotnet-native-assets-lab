@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: Android app referencing Lab.B.RuntimeJson only (per-RID natives via runtime.json).
+       Otherwise as app-android (needs the android workload; runs only when LAB_ANDROID is set). No emulator: the
+       runner records the natives packed in the .apk/.aab per ABI. Default workload RIDs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)-android</TargetFramework>
+    <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+    <ApplicationId>com.lab.app</ApplicationId>
+    <!-- The default (project name app-android) is not a valid C# namespace for the generated Resource designer. -->
+    <RootNamespace>LabApp</RootNamespace>
+    <LabLibrary>true</LabLibrary>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.RuntimeJson" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: a -windows TFM (as WinForms/WPF use) gets the package's windows dependency group, which
+       depends only on the Windows per-RID packages. Restores/builds on any OS via EnableWindowsTargeting. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DefineConstants>$(DefineConstants);LAB_TRACK_B</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.WinGroup" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

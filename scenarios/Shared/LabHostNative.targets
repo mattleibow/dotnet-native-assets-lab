@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    Opt-in snippet (Track B): reference only the host's (or the explicit -r) per-RID native package.
+    Import it at the END of the project so a RuntimeIdentifier set in the project is seen; RIDs the SDK
+    infers later in its targets (for example PublishRuntimeIdentifier) are not. LabSimulatedSdkRid
+    stands in for "restored on another OS" so one host can show what an assets/lock file from elsewhere does.
+  -->
+  <PropertyGroup>
+    <LabNativeRid>$(RuntimeIdentifier)</LabNativeRid>
+    <LabNativeRid Condition="'$(LabNativeRid)' == ''">$(LabSimulatedSdkRid)</LabNativeRid>
+    <LabNativeRid Condition="'$(LabNativeRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</LabNativeRid>
+    <LabNativeRid Condition="$(LabNativeRid.StartsWith('osx'))">osx</LabNativeRid>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Native.$(LabNativeRid)" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: Lab.B.Bare plus a PackageReference to Lab.Native.<rid> chosen at evaluation time by the opt-in Shared/LabHostNative.targets snippet (RuntimeIdentifier, else the SDK RID). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <DefineConstants>$(DefineConstants);LAB_TRACK_B</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.Bare" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+  <Import Project="../Shared/LabHostNative.targets" />
+</Project>

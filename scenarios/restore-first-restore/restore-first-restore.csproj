@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Restore-order proof: Lab.B.AddsRef's build/*.props adds a PackageReference to Lab.Unrelated.
+       Package props are imported through obj/*.nuget.g.props, written by the first restore. -->
+  <PropertyGroup>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+    <AssemblyName>LabFirstRestore</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.AddsRef" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

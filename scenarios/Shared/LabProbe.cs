@@ -17,9 +17,14 @@ public static unsafe class LabProbe
             ["frameworkDescription"] = RuntimeInformation.FrameworkDescription,
         };
         var ok = true;
+#if LAB_TRACK_B
+        // Track B restore experiments: one managed package (Lab.B.*) calling labnative only.
+        ok &= Probe(result, Lab.B.MainInfo.LibraryName, typeof(Lab.B.MainInfo).Assembly, "lab_native_variant", Lab.B.MainInfo.Variant);
+#else
         ok &= Probe(result, Lab.Main.MainInfo.LibraryName, typeof(Lab.Main.MainInfo).Assembly, "lab_native_variant", Lab.Main.MainInfo.Variant);
         ok &= Probe(result, Lab.Sibling.SiblingInfo.LibraryName, typeof(Lab.Sibling.SiblingInfo).Assembly, "lab_sibling_variant", Lab.Sibling.SiblingInfo.Variant);
         ok &= Probe(result, Lab.Unrelated.UnrelatedInfo.LibraryName, typeof(Lab.Unrelated.UnrelatedInfo).Assembly, "lab_unrelated_variant", Lab.Unrelated.UnrelatedInfo.Variant);
+#endif
         output.WriteLine("LAB-RESULT " + JsonSerializer.Serialize(result));
         return ok ? 0 : 3;
     }

@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: managed only, no native dependency. The app (or an opt-in snippet) picks Lab.Native.<rid>. -->
+</Project>

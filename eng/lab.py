@@ -243,6 +243,12 @@ def host_rid() -> str:
     return p.stdout.strip()
 
 
+def lab_packages(assets: Path):
+    if not assets.exists():
+        return None
+    return sorted(k for k in json.loads(assets.read_text()).get("libraries", {}) if k.lower().startswith("lab."))
+
+
 def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
     sdir = SCEN / name
     spec = json.loads((sdir / "scenario.json").read_text())
@@ -300,11 +306,12 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
             metrics["outputs"].append({"step": i, "target": kind, "rid": rid, "folder": rel(folder),
                                        "nativeCount": o.get("nativeCount"), **m})
         seen = len(blocks)
+        if spec.get("recordRestorePerStep"):  # opt-in, so other scenarios' expected files are unchanged
+            step["restoredLabPackages"] = lab_packages(art / name / "obj" / "project.assets.json")
         snap["steps"].append(step)
     assets = art / name / "obj" / "project.assets.json"
     if assets.exists():
-        libs = json.loads(assets.read_text()).get("libraries", {})
-        lab = sorted(k for k in libs if k.lower().startswith("lab."))
+        lab = lab_packages(assets)
         snap["restoredLabPackages"] = lab
         dl = 0
         for k in lab:

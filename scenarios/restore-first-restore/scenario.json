@@ -1,0 +1,21 @@
+{
+  "title": "Package props cannot affect the first restore: restore, restore, build",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "restore"
+    ],
+    [
+      "restore"
+    ],
+    [
+      "build"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observed",
+      "text": "Package build props never reach restore: NuGet evaluates projects for restore with ExcludeRestorePackageImports=true, which disables the nuget.g.props package imports. The build evaluation sees the props-added PackageReference, but no restore (first or later) includes it, and the build succeeds without it. A package cannot use its own MSBuild logic to choose which native package gets downloaded."
+    }
+  ]
+}

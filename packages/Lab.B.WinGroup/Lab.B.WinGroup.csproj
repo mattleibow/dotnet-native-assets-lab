@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: TFM dependency groups. <tfm> depends on the full Lab.Native; <tfm>-windows (WinForms/WPF)
+       depends only on the three Windows per-RID packages. Packs on any OS via EnableWindowsTargeting. -->
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>$(LabTargetFramework);$(LabTargetFramework)-windows</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <_LabIsWindowsTfm>$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)'))</_LabIsWindowsTfm>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Lab.B.Bare/MainInfo.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LabIsWindowsTfm)' != 'windows'">
+    <ProjectReference Include="../Lab.Native/Lab.Native.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LabIsWindowsTfm)' == 'windows'">
+    <ProjectReference Include="../Lab.Native.win-x64/Lab.Native.win-x64.csproj" />
+    <ProjectReference Include="../Lab.Native.win-x86/Lab.Native.win-x86.csproj" />
+    <ProjectReference Include="../Lab.Native.win-arm64/Lab.Native.win-arm64.csproj" />
+  </ItemGroup>
+</Project>

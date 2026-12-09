@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: per-RID native package (SkiaSharp.NativeAssets.<rid> analogue, SkiaSharp #5579).
+       Same runtimes/linux-arm64/native/liblabnative.so path as Lab.Native, distinct bytes. -->
+  <PropertyGroup>
+    <LabNativeOnly>true</LabNativeOnly>
+    <LabNativeSource>../native/labnative_rid.c</LabNativeSource>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,24 @@
+{
+  "title": "Track B Android: Lab.B.RuntimeJson, Debug build (workload default RIDs), publish -r android-arm64",
+  "hosts": [
+    "linux-x64"
+  ],
+  "requiresEnv": "LAB_ANDROID",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish",
+      "-r",
+      "android-arm64"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "Android always restores per ABI RID, so runtime.json selects per-ABI packages without the app naming a RID."
+    }
+  ]
+}

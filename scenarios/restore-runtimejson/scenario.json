@@ -1,0 +1,31 @@
+{
+  "title": "Track B runtime.json, no fallback: RID-less build/run, build -r host, portable publish, publish -r cross",
+  "recordRestorePerStep": true,
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "run"
+    ],
+    [
+      "build",
+      "-r",
+      "{host}"
+    ],
+    [
+      "publish"
+    ],
+    [
+      "publish",
+      "-r",
+      "{cross}"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "runtime.json dependencies are restored only for the RIDs in the restore graph; whether a RID-less build/run finds any native."
+    }
+  ]
+}

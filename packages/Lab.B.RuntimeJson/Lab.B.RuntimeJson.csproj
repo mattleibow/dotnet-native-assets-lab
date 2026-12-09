@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: managed + runtime.json mapping each RID to Lab.Native.<rid>; no RID-less fallback. runtime.json versions are fixed at 1.0.0 (the 2.0.0 pass resolves the same 1.0.0 per-RID packages). -->
+  <ItemGroup>
+    <Compile Include="../Lab.B.Bare/MainInfo.cs" />
+    <None Include="runtime.json" Pack="true" PackagePath="runtime.json" />
+  </ItemGroup>
+</Project>

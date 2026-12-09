@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track B: per-RID native packages selected only by the managed package's runtime.json (no fallback). No RID in the project. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <DefineConstants>$(DefineConstants);LAB_TRACK_B</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.B.RuntimeJson" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

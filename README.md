@@ -24,6 +24,12 @@ packages/                      fixture package projects (version 1.0.0)
   Lab.Native.NoDeps/           same file names and paths, different bytes (linux-x64/arm64, linux-musl-x64)
   Lab.Sibling/                 a second native library that is never overridden (HarfBuzz analogue)
   Lab.Unrelated/               unrelated package (osx-x64 + osx-arm64, win-x64, linux-x64, linux-musl-x64)
+  Lab.Native.<rid>/            Track B: one RID's labnative per package (9 packages, same paths as Lab.Native)
+  Lab.B.Bare/                  Track B managed API (Lab.B.MainInfo), no native dependency
+  Lab.B.RuntimeJson/           Lab.B API + runtime.json: RID -> Lab.Native.<rid>; no RID-less fallback
+  Lab.B.Fallback/              same runtime.json, plus a plain dependency on the full Lab.Native
+  Lab.B.WinGroup/              <tfm> -> Lab.Native; <tfm>-windows -> Lab.Native.win-x64/x86/arm64 only
+  Lab.B.AddsRef/               build/*.props adds a PackageReference (restore-order probe)
 scenarios/
   Directory.Build.props        output under artifacts/scenarios/<version>/<name>/; links Shared/*.cs
   Directory.Build.targets      appends effective RID/SelfContained/UseAppHost/paths to obj/lab-effective.txt
@@ -79,9 +85,21 @@ to `Package:path (real|marker)` **by SHA-256**, not by file name.
 | `app-winforms` | win-x64 only: WinForms app; build, run, `-r win-x64`, `-r win-arm64` |
 | `app-android` | Android app, `dotnet build`, `dotnet publish` and `dotnet publish -r android-arm64`; natives read from the `.apk`/`.aab` per ABI. The RID-less publish fails (exit 1, recorded): Release turns on self-contained/trimmed publish, so the SDK defaults `RuntimeIdentifier` to the host RID (`linux-x64`) and restore asks for a `Microsoft.NETCore.App.Runtime.Mono.linux-x64` pack that does not exist. Only when `LAB_ANDROID` is set (CI `android` job) |
 | `app-wasm` | Blazor WebAssembly build and publish (record only) |
+| `app-wpf` | win-x64 only: WPF app; build, run, `-r win-x64`, `-r win-arm64` |
+| `restore-runtimejson` | Track B `Lab.B.RuntimeJson`: build, run, `build -r <host>`, portable publish, `publish -r <cross>` |
+| `restore-fallback` | Track B `Lab.B.Fallback`: same steps |
+| `restore-wingroup` | Track B `net10.0-windows` console app on `Lab.B.WinGroup` (any OS, `EnableWindowsTargeting`): build, `-r win-x64`, `-r win-arm64` |
+| `restore-host-conditioned` | Track B `Lab.B.Bare` + [`Shared/LabHostNative.targets`](scenarios/Shared/LabHostNative.targets) (reference `Lab.Native.<RuntimeIdentifier or SDK RID>`): build, run, `publish -r <cross>`, a lock file restored as if on `<cross>`, `--no-restore` build, `restore --locked-mode`, normal build |
+| `restore-first-restore` | `Lab.B.AddsRef`: restore, restore, build; per-step restored packages |
+| `restore-runtimejson-android` | Android app on `Lab.B.RuntimeJson`: build, `publish -r android-arm64` |
 
 `scenario.json` can limit a scenario with `"hosts"` (host RIDs) and `"requiresEnv"` (an environment
-variable); skipped scenarios are listed as skipped in the report.
+variable); skipped scenarios are listed as skipped in the report. `"recordRestorePerStep": true` adds
+the `Lab.*` packages in `project.assets.json` after every step (restore scenarios only).
+
+Track B scenarios (`restore-*`) compile the probe with `LAB_TRACK_B`, so they probe only `labnative`
+through `Lab.B.MainInfo`. They are measured only: no native-set gates. The results are compared with
+Track A in [docs/a-vs-b.md](docs/a-vs-b.md).
 
 For every Build/Publish output the runner records the effective properties, the native files with
 their provenance, the `runtimes/` folders, the `deps.json` native entries and whether the .NET

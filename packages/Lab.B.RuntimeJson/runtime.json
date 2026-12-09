@@ -1,0 +1,49 @@
+{
+  "runtimes": {
+    "linux-arm64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.linux-arm64": "1.0.0"
+      }
+    },
+    "linux-bionic-arm64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.linux-bionic-arm64": "1.0.0"
+      }
+    },
+    "linux-musl-arm64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.linux-musl-arm64": "1.0.0"
+      }
+    },
+    "linux-musl-x64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.linux-musl-x64": "1.0.0"
+      }
+    },
+    "linux-x64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.linux-x64": "1.0.0"
+      }
+    },
+    "osx": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.osx": "1.0.0"
+      }
+    },
+    "win-arm64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.win-arm64": "1.0.0"
+      }
+    },
+    "win-x64": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.win-x64": "1.0.0"
+      }
+    },
+    "win-x86": {
+      "Lab.B.RuntimeJson": {
+        "Lab.Native.win-x86": "1.0.0"
+      }
+    }
+  }
+}
