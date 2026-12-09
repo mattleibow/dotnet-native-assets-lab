@@ -154,20 +154,25 @@ def archive_natives(f: Path):
                 if NATIVE_RE.match(n.rsplit("/", 1)[-1]):
                     yield n, z.read(n)
     elif f.name.endswith((".tar.gz", ".tar")):
-        with tarfile.open(f) as outer:
-            for m in outer.getmembers():
-                if not m.isfile():
-                    continue
-                if NATIVE_RE.match(m.name.rsplit("/", 1)[-1]):
-                    yield m.name, outer.extractfile(m).read()
-                elif m.name.endswith((".tar", ".tar.gz", ".tgz")) or "/blobs/" in m.name or m.name.endswith("layer.tar"):
-                    try:
-                        with tarfile.open(fileobj=outer.extractfile(m)) as layer:
-                            for lm in layer.getmembers():
-                                if lm.isfile() and NATIVE_RE.match(lm.name.rsplit("/", 1)[-1]):
-                                    yield f"{m.name}!{lm.name}", layer.extractfile(lm).read()
-                    except tarfile.TarError:
-                        pass  # config/manifest blobs are not layers
+        yield from sorted(_tar_natives(f))
+
+
+def _tar_natives(f: Path):
+    # Layer blobs are named by digest, which changes with any app byte; report them as <layer>.
+    with tarfile.open(f) as outer:
+        for m in outer.getmembers():
+            if not m.isfile():
+                continue
+            if NATIVE_RE.match(m.name.rsplit("/", 1)[-1]):
+                yield m.name, outer.extractfile(m).read()
+            elif m.name.endswith((".tar", ".tar.gz", ".tgz")) or "/blobs/" in m.name or m.name.endswith("layer.tar"):
+                try:
+                    with tarfile.open(fileobj=outer.extractfile(m)) as layer:
+                        for lm in layer.getmembers():
+                            if lm.isfile() and NATIVE_RE.match(lm.name.rsplit("/", 1)[-1]):
+                                yield f"<layer>!{lm.name}", layer.extractfile(lm).read()
+                except tarfile.TarError:
+                    pass  # config/manifest blobs are not layers
 
 
 def inspect_output(manifest, folder: Path, skip_publish: bool):

@@ -1,0 +1,105 @@
+{
+  "host": "win-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 186480,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Debug/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 70388446,
+        "rid": "browser-wasm",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Release/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 70229631,
+        "rid": "browser-wasm",
+        "step": 2,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Release/net10.0/publish",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 15479580,
+        "rid": "browser-wasm",
+        "step": 2,
+        "target": "Publish"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/2.0.0",
+    "Lab.Native/2.0.0",
+    "Lab.Sibling/2.0.0",
+    "Lab.Unrelated/2.0.0"
+  ],
+  "scenario": "app-wasm",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/app-wasm/app-wasm.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "AnyCPU",
+          "RuntimeIdentifier": "browser-wasm",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": true,
+          "execution": "not-runnable (target browser-wasm on host win-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Debug/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ]
+    },
+    {
+      "command": "dotnet publish scenarios/app-wasm/app-wasm.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "AnyCPU",
+          "RuntimeIdentifier": "browser-wasm",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": true,
+          "execution": "not-runnable (target browser-wasm on host win-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Release/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "AnyCPU",
+          "RuntimeIdentifier": "browser-wasm",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target browser-wasm on host win-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/app-wasm/bin/Release/net10.0/publish",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ]
+    }
+  ]
+}

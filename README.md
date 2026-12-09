@@ -75,9 +75,9 @@ to `Package:path (real|marker)` **by SHA-256**, not by file name.
 | `projectref-chain` | app -> `ChainMid` -> `ChainLeaf` -> `Lab.Main` + `Lab.Unrelated`; build, run, portable publish, `-r <host>` |
 | `test-project` | xUnit project -> `TestedLib` -> packages; `dotnet test` and `dotnet test -r <host>` (the fact runs the probe in the test host) |
 | `app-web` | ASP.NET Core minimal API that calls its own `/probe` endpoint; build, run, portable publish, `-r <host>` |
-| `app-web-container` | linux-x64 only: `dotnet publish -r linux-x64 -t:PublishContainer` to an image tarball (natives read from its layers) |
+| `app-web-container` | linux-x64 only: `dotnet publish -r linux-x64 -t:PublishContainer` to an image tarball (natives read from its layers, reported as `<layer>` because layer digests change) |
 | `app-winforms` | win-x64 only: WinForms app; build, run, `-r win-x64`, `-r win-arm64` |
-| `app-android` | Android app, `dotnet build` and `dotnet publish`; natives read from the `.apk`/`.aab` per ABI. Only when `LAB_ANDROID` is set (CI `android` job) |
+| `app-android` | Android app, `dotnet build`, `dotnet publish` and `dotnet publish -r android-arm64`; natives read from the `.apk`/`.aab` per ABI. The RID-less publish fails (exit 1, recorded): Release turns on self-contained/trimmed publish, so the SDK defaults `RuntimeIdentifier` to the host RID (`linux-x64`) and restore asks for a `Microsoft.NETCore.App.Runtime.Mono.linux-x64` pack that does not exist. Only when `LAB_ANDROID` is set (CI `android` job) |
 | `app-wasm` | Blazor WebAssembly build and publish (record only) |
 
 `scenario.json` can limit a scenario with `"hosts"` (host RIDs) and `"requiresEnv"` (an environment
