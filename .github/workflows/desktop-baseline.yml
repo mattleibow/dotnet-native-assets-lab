@@ -177,7 +177,7 @@ jobs:
           if-no-files-found: warn
 
   android:
-    # app-android only (needs the android workload; the hosted image has the Android SDK and JDK).
+    # Android scenarios only (needs the android workload; the hosted image has the Android SDK and JDK).
     # No emulator: the runner records the natives packed in the .apk/.aab per ABI.
     name: android (on ubuntu-latest)
     runs-on: ubuntu-latest
@@ -202,12 +202,12 @@ jobs:
       - name: Build fixture packages
         run: python eng/lab.py packages
 
-      - name: Run app-android (stock 1.0.0 packages)
-        run: python eng/lab.py run app-android
+      - name: Run Android scenarios (stock 1.0.0 packages)
+        run: python eng/lab.py run app-android restore-runtimejson-android
 
-      - name: Run app-android (2.0.0 package-owned filter prototype)
+      - name: Run Android scenarios (2.0.0 package-owned filter prototype)
         if: success() || failure()
-        run: python eng/lab.py run app-android --version 2.0.0
+        run: python eng/lab.py run app-android restore-runtimejson-android --version 2.0.0
 
       - name: Upload results
         if: always()
