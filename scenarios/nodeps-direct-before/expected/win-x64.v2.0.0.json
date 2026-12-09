@@ -1,31 +1,85 @@
 {
   "host": "win-x64",
   "metrics": {
-    "labPackageDownloadBytes": 192651,
+    "labPackageDownloadBytes": 192680,
     "outputs": [
       {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          }
+        ],
         "folder": "artifacts/scenarios/2.0.0/nodeps-direct-before/bin/Debug/net10.0",
-        "nativeBytes": 311423,
-        "nativeCount": 9,
-        "outputBytes": 515835,
+        "nativeBytes": 311225,
+        "nativeCount": 7,
+        "outputBytes": 515291,
         "rid": "",
         "step": 1,
         "target": "Build"
       },
       {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          }
+        ],
         "folder": "artifacts/scenarios/2.0.0/nodeps-direct-before/bin/Release/net10.0/win-x64",
         "nativeBytes": 310784,
         "nativeCount": 3,
-        "outputBytes": 513211,
+        "outputBytes": 513215,
         "rid": "win-x64",
         "step": 2,
         "target": "Build"
       },
       {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "049989d066288882167a91764d54fe9911bcf1804e70a3486c6567229cb3b2b8",
+              "labsibling": "72c9dd8f2367b73ffafbef144833a29359ff6a3610852cb2872abe5282630501",
+              "labunrelated": "a8ef612b039c554762724894056e2c0bc0490fe41ad2da46056281184bc6b21a"
+            }
+          }
+        ],
         "folder": "artifacts/scenarios/2.0.0/nodeps-direct-before/bin/Release/net10.0/win-x64/publish",
         "nativeBytes": 310784,
         "nativeCount": 3,
-        "outputBytes": 513211,
+        "outputBytes": 513215,
         "rid": "win-x64",
         "step": 2,
         "target": "Publish"
@@ -54,9 +108,7 @@
           "SelfContained": "false",
           "UseAppHost": "true",
           "depsJsonNatives": [
-            "Lab.Native/2.0.0: runtimeTarget runtimes/win-arm64/native/labnative.dll (rid=win-arm64)",
             "Lab.Native/2.0.0: runtimeTarget runtimes/win-x64/native/labnative.dll (rid=win-x64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x86/native/labnative.dll (rid=win-x86)",
             "Lab.Sibling/2.0.0: runtimeTarget runtimes/win-x64/native/labsibling.dll (rid=win-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
@@ -120,26 +172,22 @@
             }
           ],
           "folder": "artifacts/scenarios/2.0.0/nodeps-direct-before/bin/Debug/net10.0",
-          "nativeCount": 9,
+          "nativeCount": 7,
           "natives": [
             "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
             "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
             "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)",
             "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
-            "runtimes/win-arm64/native/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
             "runtimes/win-x64/native/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
             "runtimes/win-x64/native/labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (real)",
-            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)",
-            "runtimes/win-x86/native/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)"
           ],
           "runtimesFolders": [
             "linux-musl-x64",
             "linux-x64",
             "osx-arm64",
             "osx-x64",
-            "win-arm64",
-            "win-x64",
-            "win-x86"
+            "win-x64"
           ],
           "target": "Build"
         }

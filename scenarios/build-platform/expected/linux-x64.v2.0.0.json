@@ -1,9 +1,19 @@
 {
   "host": "linux-x64",
   "metrics": {
-    "labPackageDownloadBytes": 31151,
+    "labPackageDownloadBytes": 31160,
     "outputs": [
       {
+        "executions": [
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "1047b52057312c3915da413057d8c0c4a971fb579567cd6a15404359acfda533",
+              "labsibling": "e80aa4834acb00c5e9ef45c5d4ee346d47d8472db376f5b52fe3267cda7014f2",
+              "labunrelated": "2bc57185c8f14d8d79a6ebdd326ee30826da7644c57a7f128f0f07791ec9370e"
+            }
+          }
+        ],
         "folder": "artifacts/scenarios/2.0.0/build-platform/out/x64",
         "nativeBytes": 46021,
         "nativeCount": 7,
@@ -14,18 +24,18 @@
       },
       {
         "folder": "artifacts/scenarios/2.0.0/build-platform/out/x86",
-        "nativeBytes": 47157,
-        "nativeCount": 18,
-        "outputBytes": 90774,
+        "nativeBytes": 46021,
+        "nativeCount": 7,
+        "outputBytes": 87191,
         "rid": "",
         "step": 2,
         "target": "Build"
       },
       {
         "folder": "artifacts/scenarios/2.0.0/build-platform/out/arm64",
-        "nativeBytes": 15741,
-        "nativeCount": 6,
-        "outputBytes": 56702,
+        "nativeBytes": 46021,
+        "nativeCount": 7,
+        "outputBytes": 87191,
         "rid": "",
         "step": 3,
         "target": "Build"
@@ -124,19 +134,8 @@
           "SelfContained": "false",
           "UseAppHost": "false",
           "depsJsonNatives": [
-            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-arm64/native/liblabnative.so (rid=linux-arm64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-bionic-arm64/native/liblabnative.so (rid=linux-bionic-arm64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-arm64/native/liblabnative.so (rid=linux-musl-arm64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)",
             "Lab.Native/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabnative.so (rid=linux-x64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/win-arm64/native/labnative.dll (rid=win-arm64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x64/native/labnative.dll (rid=win-x64)",
-            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x86/native/labnative.dll (rid=win-x86)",
-            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabsibling.so (rid=linux-musl-x64)",
             "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabsibling.so (rid=linux-x64)",
-            "Lab.Sibling/2.0.0: runtimeTarget runtimes/osx/native/liblabsibling.dylib (rid=osx)",
-            "Lab.Sibling/2.0.0: runtimeTarget runtimes/win-x64/native/labsibling.dll (rid=win-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
@@ -146,39 +145,22 @@
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (PlatformTarget x86 on host linux-x64); file check only",
           "folder": "artifacts/scenarios/2.0.0/build-platform/out/x86",
-          "nativeCount": 18,
+          "nativeCount": 7,
           "natives": [
-            "runtimes/linux-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-arm64/native/liblabnative.so (marker)",
-            "runtimes/linux-bionic-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
-            "runtimes/linux-musl-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-arm64/native/liblabnative.so (marker)",
-            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-x64/native/liblabnative.so (marker)",
-            "runtimes/linux-musl-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-musl-x64/native/liblabsibling.so (marker)",
             "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
             "runtimes/linux-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (real)",
             "runtimes/linux-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (real)",
             "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (real)",
-            "runtimes/osx/native/liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (marker)",
-            "runtimes/osx/native/liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (marker)",
             "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)",
             "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
-            "runtimes/win-arm64/native/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
-            "runtimes/win-x64/native/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (marker)",
-            "runtimes/win-x64/native/labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (marker)",
-            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)",
-            "runtimes/win-x86/native/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)"
           ],
           "runtimesFolders": [
-            "linux-arm64",
-            "linux-bionic-arm64",
-            "linux-musl-arm64",
             "linux-musl-x64",
             "linux-x64",
-            "osx",
             "osx-arm64",
             "osx-x64",
-            "win-arm64",
-            "win-x64",
-            "win-x86"
+            "win-x64"
           ],
           "target": "Build"
         }
@@ -196,7 +178,8 @@
           "SelfContained": "false",
           "UseAppHost": "false",
           "depsJsonNatives": [
-            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-arm64/native/liblabnative.so (rid=linux-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabnative.so (rid=linux-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabsibling.so (rid=linux-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
@@ -206,17 +189,17 @@
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (PlatformTarget arm64 on host linux-x64); file check only",
           "folder": "artifacts/scenarios/2.0.0/build-platform/out/arm64",
-          "nativeCount": 6,
+          "nativeCount": 7,
           "natives": [
-            "runtimes/linux-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-arm64/native/liblabnative.so (marker)",
             "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
+            "runtimes/linux-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (real)",
+            "runtimes/linux-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (real)",
             "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (real)",
             "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)",
             "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
             "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)"
           ],
           "runtimesFolders": [
-            "linux-arm64",
             "linux-musl-x64",
             "linux-x64",
             "osx-arm64",

@@ -1,0 +1,77 @@
+{
+  "host": "linux-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 10016,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/2.0.0/build-netfx/bin/Debug/net48",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 6781,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/build-netfx/out/x64",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 6781,
+        "rid": "",
+        "step": 2,
+        "target": "Build"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Native/2.0.0"
+  ],
+  "scenario": "build-netfx",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/build-netfx/build-netfx.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "",
+          "UseAppHost": "",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (.NET Framework output; the probe is .NET-only); file check only",
+          "folder": "artifacts/scenarios/2.0.0/build-netfx/bin/Debug/net48",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ]
+    },
+    {
+      "command": "dotnet build scenarios/build-netfx/build-netfx.csproj -p:PlatformTarget=x64 -p:OutDir=../../artifacts/scenarios/2.0.0/build-netfx/out/x64/ -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "x64",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "",
+          "UseAppHost": "",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (.NET Framework output; the probe is .NET-only); file check only",
+          "folder": "artifacts/scenarios/2.0.0/build-netfx/out/x64",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ]
+    }
+  ]
+}
