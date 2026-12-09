@@ -1,22 +1,22 @@
 {
   "host": "win-x64",
   "metrics": {
-    "labPackageDownloadBytes": 57144,
+    "labPackageDownloadBytes": 57880,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/build-netfx/bin/Debug/net48",
-        "nativeBytes": 98,
-        "nativeCount": 1,
-        "outputBytes": 6852,
+        "nativeBytes": 103720,
+        "nativeCount": 4,
+        "outputBytes": 110474,
         "rid": "win-x86",
         "step": 1,
         "target": "Build"
       },
       {
         "folder": "artifacts/scenarios/1.0.0/build-netfx/out/x64",
-        "nativeBytes": 103424,
-        "nativeCount": 1,
-        "outputBytes": 110178,
+        "nativeBytes": 207046,
+        "nativeCount": 4,
+        "outputBytes": 213800,
         "rid": "win-x64",
         "step": 2,
         "target": "Build"
@@ -44,9 +44,12 @@
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (.NET Framework output; the probe is .NET-only); file check only",
           "folder": "artifacts/scenarios/1.0.0/build-netfx/bin/Debug/net48",
-          "nativeCount": 1,
+          "nativeCount": 4,
           "natives": [
-            "labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
+            "arm64/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
+            "labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)",
+            "x64/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+            "x86/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
           ],
           "runtimesFolders": [],
           "target": "Build"
@@ -68,9 +71,12 @@
           "dotnetRuntimeIncluded": false,
           "execution": "not-runnable (.NET Framework output; the probe is .NET-only); file check only",
           "folder": "artifacts/scenarios/1.0.0/build-netfx/out/x64",
-          "nativeCount": 1,
+          "nativeCount": 4,
           "natives": [
-            "labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)"
+            "arm64/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
+            "labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+            "x64/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+            "x86/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
           ],
           "runtimesFolders": [],
           "target": "Build"
