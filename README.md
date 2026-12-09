@@ -108,6 +108,11 @@ artifacts/scenarios/1.0.0/publish-rid-host/bin/Release/net10.0/osx-arm64/publish
 dotnet artifacts/scenarios/1.0.0/publish-rid-host/bin/Release/net10.0/osx-arm64/publish/LabApp.dll
 ```
 
+The `LAB-RESULT` line includes the loaded file's path and SHA-256. The runner maps that hash to the
+packed nupkg entry (provenance, compared with expected files) and keeps the raw hash under
+`metrics` in `observed/<name>.json` and in `report.md`. Raw hashes are not compared, because
+host-compiled natives are not byte-reproducible across CI runs.
+
 Use `dotnet run --project scenarios/run-no-rid/run-no-rid.csproj` for the `dotnet run` case.
 `NuGet.config` clears inherited sources, disabled sources and source mappings, and sends everything
 except `Lab.*` to nuget.org through the v2 endpoint (`https://www.nuget.org/api/v2/`).

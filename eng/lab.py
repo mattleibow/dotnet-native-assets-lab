@@ -163,7 +163,9 @@ def inspect_output(manifest, folder: Path, skip_publish: bool):
     }, {"outputBytes": total, "nativeBytes": sum(f.stat().st_size for _, f in natives)}
 
 
-def parse_result(manifest, stdout: str):
+def parse_result(manifest, stdout: str, hashes: dict | None = None):
+    """Raw SHA-256 of each loaded native goes to `hashes` (kept under metrics, which expected-file
+    comparison ignores, because host-compiled natives are not byte-reproducible across CI runs)."""
     m = re.search(r"^LAB-RESULT (\{.*\})$", stdout, re.M)
     if not m:
         return None
@@ -172,6 +174,8 @@ def parse_result(manifest, stdout: str):
     for lib in LIBS:
         e = dict(data.get(lib) or {})
         if e.get("sha256"):
+            if hashes is not None:
+                hashes[lib] = e["sha256"]
             e["provenance"] = provenance(manifest, e.pop("sha256"))
         e.pop("pathError", None) if e.get("loadedFrom") else None
         libs[lib] = e
@@ -186,11 +190,13 @@ def execute(manifest, folder: Path, block, logs: Path, tag: str):
     pt = (block.get("PlatformTarget") or "").lower()
     if block.get("SelfContained") != "true" and pt in ("", "anycpu", HOST_ARCH) and (folder / "LabApp.dll").exists():
         execs.append(("dotnet LabApp.dll", ["dotnet", str(folder / "LabApp.dll")]))
-    results = []
+    results, hashes = [], []
     for how, cmd in execs:
         p = run(cmd, cwd=folder, log_file=logs / f"{tag}-{how.split()[0]}.log", timeout=120)
-        results.append({"how": how, "exitCode": p.returncode, "result": parse_result(manifest, p.stdout)})
-    return results
+        h = {}
+        results.append({"how": how, "exitCode": p.returncode, "result": parse_result(manifest, p.stdout, h)})
+        hashes.append({"how": how, "loadedSha256": h})
+    return results, hashes
 
 
 # ----------------------------------------------------------------------------- scenarios
@@ -228,7 +234,9 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
         display = " ".join(["dotnet", verb, *target, *args[1:], *extra])
         step = {"command": display.replace(rel(proj), f"scenarios/{name}/{name}.csproj"), "exitCode": p.returncode, "outputs": []}
         if verb == "run":
-            step["run"] = {"exitCode": p.returncode, "result": parse_result(manifest, p.stdout)}
+            h = {}
+            step["run"] = {"exitCode": p.returncode, "result": parse_result(manifest, p.stdout, h)}
+            metrics.setdefault("runs", []).append({"step": i, "loadedSha256": h})
         blocks = read_blocks(effective)
         for j, b in enumerate(blocks[seen:], 1):
             kind = b.get("target")
@@ -239,6 +247,7 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
                  "UseAppHost": b.get("UseAppHost"), "PlatformTarget": b.get("PlatformTarget"), "Configuration": b.get("Configuration")}
             files, m = inspect_output(manifest, folder, kind == "Build") if folder.exists() else ({"missing": True}, {})
             o.update(files)
+            m = dict(m)
             pt = (b.get("PlatformTarget") or "").lower()
             arch = host.rsplit("-", 1)[1]
             # x86 on win-x64 runs only through the apphost with an x86 runtime (DOTNET_ROOT_X86).
@@ -250,7 +259,7 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
                 why = f"target {rid or 'portable'}" if rid not in ("", host) else f"PlatformTarget {pt}"
                 o["execution"] = f"not-runnable ({why} on host {host}); file check only"
             elif folder.exists():
-                o["executions"] = execute(manifest, folder, b, logs, f"step{i}-{j}")
+                o["executions"], m["executions"] = execute(manifest, folder, b, logs, f"step{i}-{j}")
             step["outputs"].append(o)
             metrics["outputs"].append({"step": i, "target": kind, "rid": rid, "folder": rel(folder),
                                        "nativeCount": o.get("nativeCount"), **m})
@@ -319,15 +328,18 @@ def check_sets(spec, snap, host, version, manifest):
     return not errs, "\n".join(errs)
 
 
-def exec_summary(o):
+def exec_summary(o, m=None):
     if "executions" not in o:
         return o.get("execution", "")
     parts = []
-    for e in o["executions"]:
+    hashes = (m or {}).get("executions", [])
+    for k, e in enumerate(o["executions"]):
         r = e["result"] or {}
         ln = r.get("labnative", {})
+        sha = (hashes[k]["loadedSha256"].get("labnative", "") if k < len(hashes) else "")
         parts.append(f"{e['how']}: exit {e['exitCode']}, labnative {ln.get('status', '?')} "
-                     f"{ln.get('loadedFrom', '')} [{ln.get('provenance', ln.get('error', ''))}]")
+                     f"{ln.get('loadedFrom', '')} [{ln.get('provenance', ln.get('error', ''))}]"
+                     + (f" sha256 `{sha}`" if sha else ""))
     return "<br>".join(parts)
 
 
@@ -378,7 +390,7 @@ def cmd_run(names, version: str) -> int:
                 m = next(mi, {})
                 md.append(f"| {i} | `{st['command']}` | {st['exitCode']} | {o['target']} `{o['folder'].split('artifacts/scenarios/')[-1]}` | "
                           f"{o['RuntimeIdentifier'] or '(none)'} | {o.get('nativeCount')} | {m.get('outputBytes')} | "
-                          f"{', '.join(o.get('runtimesFolders', []))} | {exec_summary(o)} |")
+                          f"{', '.join(o.get('runtimesFolders', []))} | {exec_summary(o, m)} |")
             if "run" in st:
                 ln = (st["run"]["result"] or {}).get("labnative", {})
                 md.append(f"| {i} | dotnet run | {st['run']['exitCode']} | | | | | | labnative {ln.get('status')} {ln.get('loadedFrom', '')} [{ln.get('provenance', ln.get('error', ''))}] |")
