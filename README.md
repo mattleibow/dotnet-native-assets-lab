@@ -88,7 +88,7 @@ are not compared, because host-compiled library sizes differ per runner.
 `--version 2.0.0` consumes packages that ship `buildTransitive/Lab.NativeAssets.targets`, which
 filters the package's own `runtimes/<rid>/native` files after `ResolvePackageAssets`. The full rules
 are in [`packages/build/Lab.NativeAssets.targets`](packages/build/Lab.NativeAssets.targets).
-`scenario.json` `nativeSets` gate the exact `Package:folder` set per output.
+`scenario.json` `nativeSets` gate the exact `Package:folder` set per output (or exact `path=Package:folder` entries).
 
 | case | natives kept |
 |---|---|
@@ -96,7 +96,7 @@ are in [`packages/build/Lab.NativeAssets.targets`](packages/build/Lab.NativeAsse
 | build/run without RID | host RID (`NETCoreSdkRuntimeIdentifier`) and its fallback, on every OS; `PlatformTarget` is ignored |
 | `LabNativeBuildAssets=all` | all |
 | portable publish | all, or the best folder per RID in `LabNativeRuntimeIdentifiers` |
-| .NET Framework | the SDK copies `runtimes/<rid>` files only for .NETCoreApp, and infers `win-x86`/`win-x64` for a net4x exe on Windows; the filter does nothing |
+| .NET Framework | all Windows natives in `x86\`, `x64\`, `arm64\`, from Lab.Native's `buildTransitive/net4` targets (both versions, SkiaSharp-style; `ShouldIncludeNativeLabNative=False` opts out). On Windows the SDK also copies one flattened native for its inferred `win-x86`/`win-x64` RID. The SDK copies `runtimes/<rid>` files only for .NETCoreApp, so the filter does nothing |
 | `LabNativeFilter=false` | all (opt out) |
 
 ## Run everything

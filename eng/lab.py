@@ -320,6 +320,12 @@ def check_sets(spec, snap, host, version, manifest):
     if len(outs) != len(exp_all):
         errs.append(f"expected {len(exp_all)} outputs, observed {len(outs)}")
     for i, (o, exp) in enumerate(zip(outs, exp_all), 1):
+        if any("=" in e for e in exp):  # path-level: "output/relative/path=Package:folder"
+            want = set(exp)
+            got = {n.split(" <- ", 1)[0] + "=" + s for n in o.get("natives", []) for s in native_set({"natives": [n]})}
+            if got != want:
+                errs.append(f"output {i} ({o['target']} {o['folder']}): missing {sorted(want - got)} extra {sorted(got - want)}")
+            continue
         want = set()
         for e in exp:
             pkg, f = e.split(":", 1)

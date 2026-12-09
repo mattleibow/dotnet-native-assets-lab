@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    .NET Framework consumers (SkiaSharp.NativeAssets.Win32 buildTransitive/net4 analogue). The SDK copies
+    runtimes/<rid> files only for .NETCoreApp, so copy every Windows native into per-architecture folders
+    (x86\, x64\, arm64\) as plain None items. ShouldIncludeNativeLabNative=False opts out.
+  -->
+  <PropertyGroup>
+    <_LabNativeNet4Root>$(MSBuildThisFileDirectory)..\..\runtimes\</_LabNativeNet4Root>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ShouldIncludeNativeLabNative)' != 'False'">
+    <None Include="$(_LabNativeNet4Root)win-x86\native\labnative.dll" Link="x86\labnative.dll" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+    <None Include="$(_LabNativeNet4Root)win-x64\native\labnative.dll" Link="x64\labnative.dll" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+    <None Include="$(_LabNativeNet4Root)win-arm64\native\labnative.dll" Link="arm64\labnative.dll" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+  </ItemGroup>
+</Project>

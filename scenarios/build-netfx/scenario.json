@@ -1,5 +1,5 @@
 {
-  "title": ".NET Framework (net48) exe build, AnyCPU and PlatformTarget x64 (file check only; same as stock)",
+  "title": ".NET Framework (net48) exe build, AnyCPU and PlatformTarget x64: package net4 targets add x86/x64/arm64 folders (file check only)",
   "steps": [
     [
       "build"
@@ -18,21 +18,67 @@
     {
       "source": "sdk",
       "text": "Microsoft.NET.RuntimeIdentifierInference.targets infers RuntimeIdentifier for a .NETFramework exe on Windows: win-x86 for AnyCPU or x86, win-x64 for x64."
+    },
+    {
+      "source": "package",
+      "text": "Lab.Native ships buildTransitive/net4/Lab.Native.targets (SkiaSharp.NativeAssets.Win32 analogue): None items copy win-x86/x64/arm64 natives to x86\\, x64\\, arm64\\ on every host; the 2.0.0 filter does not touch them. ShouldIncludeNativeLabNative=False opts out."
     }
   ],
   "nativeSets": {
-    "2.0.0": {
+    "1.0.0": {
       "win-x64": [
         [
-          "Lab.Native:win-x86"
+          "labnative.dll=Lab.Native:win-x86",
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
         ],
         [
-          "Lab.Native:win-x64"
+          "labnative.dll=Lab.Native:win-x64",
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
         ]
       ],
       "*": [
-        [],
-        []
+        [
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ],
+        [
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ]
+      ]
+    },
+    "2.0.0": {
+      "win-x64": [
+        [
+          "labnative.dll=Lab.Native:win-x86",
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ],
+        [
+          "labnative.dll=Lab.Native:win-x64",
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ]
+      ],
+      "*": [
+        [
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ],
+        [
+          "x86/labnative.dll=Lab.Native:win-x86",
+          "x64/labnative.dll=Lab.Native:win-x64",
+          "arm64/labnative.dll=Lab.Native:win-arm64"
+        ]
       ]
     }
   }

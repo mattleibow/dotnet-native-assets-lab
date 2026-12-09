@@ -25,6 +25,16 @@
     <None Include="runtimes/**/*" Condition="'$(LabHostFolder)' == ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <!--
+    Every version: .NET Framework targets (buildTransitive/net4), as SkiaSharp's NativeAssets packages ship.
+    The empty lib/netstandard2.0 group stands in for SkiaSharp's modern TFMs: without a compatible group,
+    a .NET Core consumer would take buildTransitive/net4 through AssetTargetFallback (net461-net481).
+  -->
+  <ItemGroup Condition="Exists('buildTransitive/net4')">
+    <None Include="buildTransitive/net4/*.targets" Pack="true" PackagePath="buildTransitive/net4/" />
+    <None Include="$(MSBuildThisFileDirectory)build/_._" Pack="true" PackagePath="lib/netstandard2.0/" />
+  </ItemGroup>
+
   <!-- 2.0.0 prototype: package-owned native asset policy (see build/Lab.NativeAssets.targets). -->
   <ItemGroup Condition="'$(LabNativeAssetsPolicy)' == 'true' and Exists('buildTransitive/$(PackageId).targets')">
     <None Include="buildTransitive/$(PackageId).targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" />
