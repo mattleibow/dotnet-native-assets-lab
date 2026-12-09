@@ -1,0 +1,39 @@
+{
+  "title": ".NET Framework (net48) exe build, AnyCPU and PlatformTarget x64 (file check only; same as stock)",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "build",
+      "-p:PlatformTarget=x64",
+      "-p:OutDir={out}/x64/"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "sdk",
+      "text": "Microsoft.PackageDependencyResolution.targets sets CopyLocalRuntimeTargetAssets only for .NETCoreApp, so a RID-less net4x build copies no runtimes/<rid>/native files."
+    },
+    {
+      "source": "sdk",
+      "text": "Microsoft.NET.RuntimeIdentifierInference.targets infers RuntimeIdentifier for a .NETFramework exe on Windows: win-x86 for AnyCPU or x86, win-x64 for x64."
+    }
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "win-x64": [
+        [
+          "Lab.Native:win-x86"
+        ],
+        [
+          "Lab.Native:win-x64"
+        ]
+      ],
+      "*": [
+        [],
+        []
+      ]
+    }
+  }
+}

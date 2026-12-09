@@ -10,18 +10,21 @@
         (no RuntimeIdentifier) and NativeCopyLocalItems (RuntimeIdentifier set). GenerateDepsFile and
         ResolveLockFileCopyLocalFiles read these same items later, so deps.json follows the filter.
       - Item metadata NuGetPackageId, RuntimeIdentifier, DestinationSubPath, PathInPackage.
-      - Properties RuntimeIdentifier, NETCoreSdkRuntimeIdentifier, PlatformTarget, _IsPublishing (set by
-        the dotnet publish CLI), NETCoreSdkVersion and BundledRuntimeIdentifierGraphFile (A1 only).
+      - Properties RuntimeIdentifier, NETCoreSdkRuntimeIdentifier, TargetFrameworkIdentifier, _IsPublishing
+        (set by the dotnet publish CLI), NETCoreSdkVersion and BundledRuntimeIdentifierGraphFile (A1 only).
       - A1 only: the undocumented SDK 10+ task Microsoft.NET.Build.Tasks.PickBestRid.
 
     Policy:
-      - RuntimeIdentifier set (-r X or project RID): the SDK already picked one variant; no filter.
+      - RuntimeIdentifier set (-r X, project RID, or the SDK's inferred win-x86/win-x64 for a .NET
+        Framework exe on Windows): the SDK already picked one variant; no filter.
+      - .NET Framework without RID: keep all. In practice a no-op: the SDK copies runtimes/<rid> files
+        only for .NETCoreApp (CopyLocalRuntimeTargetAssets), so nothing reaches this filter.
       - Publish without RID (portable): keep everything (stock behavior), unless
         LabNativeRuntimeIdentifiers is set (opt in): then keep each listed RID's best folder, per package.
         The opt-in does not affect build/run, so dotnet run keeps working on any host.
       - Build/run without RID: LabNativeBuildAssets = host (default) or all. host is
-        NETCoreSdkRuntimeIdentifier; on Windows with AnyCPU or no PlatformTarget, every Windows
-        architecture; an explicit PlatformTarget maps to <host OS>-<arch>.
+        NETCoreSdkRuntimeIdentifier (plus its RID fallback) on every OS; PlatformTarget is ignored.
+        Nobody should ship the build output, so trimming it to the host is safe.
       - LabNativeFilter=false: opt out of filtering everywhere (the override still applies).
       - A requested RID missing from a package's table keeps all of that package (keep more, never break).
       - LabNativeOverride: an override package's file replaces the replaced package's file at the same
@@ -57,14 +60,15 @@
     <PropertyGroup>
       <_LabNativeReason />
       <_LabNativeRids />
-      <_LabHostOs>$(NETCoreSdkRuntimeIdentifier.Substring(0, $(NETCoreSdkRuntimeIdentifier.LastIndexOf('-'))))</_LabHostOs>
-      <_LabPlatform>$(PlatformTarget.ToLowerInvariant())</_LabPlatform>
     </PropertyGroup>
     <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
       <_LabNativeReason>RuntimeIdentifier=$(RuntimeIdentifier) (SDK selection)</_LabNativeReason>
     </PropertyGroup>
     <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(LabNativeFilter)' == 'false'">
       <_LabNativeReason>LabNativeFilter=false (opt out, keep all)</_LabNativeReason>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(TargetFrameworkIdentifier)' == '.NETFramework'">
+      <_LabNativeReason>.NETFramework without RuntimeIdentifier (keep all)</_LabNativeReason>
     </PropertyGroup>
     <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(_IsPublishing)' == 'true' and '$(LabNativeRuntimeIdentifiers)' != ''">
       <_LabNativeReason>portable publish, LabNativeRuntimeIdentifiers</_LabNativeReason>
@@ -79,8 +83,6 @@
     <PropertyGroup Condition="'$(_LabNativeReason)' == ''">
       <_LabNativeReason>host build</_LabNativeReason>
       <_LabNativeRids>$(NETCoreSdkRuntimeIdentifier)</_LabNativeRids>
-      <_LabNativeRids Condition="'$(_LabHostOs)' == 'win' and ('$(_LabPlatform)' == '' or '$(_LabPlatform)' == 'anycpu')">win-x86;win-x64;win-arm64</_LabNativeRids>
-      <_LabNativeRids Condition="'$(_LabPlatform)' != '' and '$(_LabPlatform)' != 'anycpu'">$(_LabHostOs)-$(_LabPlatform)</_LabNativeRids>
     </PropertyGroup>
     <ItemGroup>
       <_LabReqRid Include="$(_LabNativeRids)" />

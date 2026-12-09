@@ -16,6 +16,7 @@
       <_LabLine Include="SelfContained=$(SelfContained)" />
       <_LabLine Include="UseAppHost=$(UseAppHost)" />
       <_LabLine Include="PlatformTarget=$(PlatformTarget)" />
+      <_LabLine Include="TargetFrameworkIdentifier=$(TargetFrameworkIdentifier)" />
       <_LabLine Include="NETCoreSdkRuntimeIdentifier=$(NETCoreSdkRuntimeIdentifier)" />
       <_LabLine Include="NETCoreSdkVersion=$(NETCoreSdkVersion)" />
       <_LabLine Include="OutDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))" />

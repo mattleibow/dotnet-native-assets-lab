@@ -65,6 +65,13 @@ to `Package:path (real|marker)` **by SHA-256**, not by file name.
 | `exclude-native` | `Lab.Main` with `ExcludeAssets="native"` |
 | `nodeps-direct-after` / `-before` | `Lab.Main` and `Lab.Native.NoDeps`, in both reference orders |
 | `nodeps-transitive` | app -> `Lib/Lib.csproj` -> `Lab.Main` + `Lab.Native.NoDeps` |
+| `build-platform` | `dotnet build -p:PlatformTarget=x64`, `=x86`, `=arm64` (no RID) |
+| `build-netfx` | `net48` exe, `dotnet build` and `-p:PlatformTarget=x64` (file check only) |
+| `publish-single-file` | `dotnet publish -r <host> --self-contained -p:PublishSingleFile=true` |
+| `design-time` | IDE design-time build, then `dotnet build` |
+| `incremental-switch` | build, `LabNativeBuildAssets=all`, build, `-r <host>`, run, portable publish |
+| `build-all` | `LabNativeBuildAssets=all` (prototype), build then run |
+| `optin-publish` / `optin-fallback` | `LabNativeRuntimeIdentifiers` (prototype) on portable publish |
 
 For every Build/Publish output the runner records the effective properties, the native files with
 their provenance, the `runtimes/` folders, the `deps.json` native entries and whether the .NET
@@ -75,6 +82,22 @@ records which file each native was loaded from and its provenance. Cross-RID out
 
 Output byte and native-byte sizes and lab package download bytes are recorded under `metrics` but
 are not compared, because host-compiled library sizes differ per runner.
+
+## Prototype policy (packages 2.0.0)
+
+`--version 2.0.0` consumes packages that ship `buildTransitive/Lab.NativeAssets.targets`, which
+filters the package's own `runtimes/<rid>/native` files after `ResolvePackageAssets`. The full rules
+are in [`packages/build/Lab.NativeAssets.targets`](packages/build/Lab.NativeAssets.targets).
+`scenario.json` `nativeSets` gate the exact `Package:folder` set per output.
+
+| case | natives kept |
+|---|---|
+| `RuntimeIdentifier` set (`-r`, project RID) | SDK selection, one variant (no filter) |
+| build/run without RID | host RID (`NETCoreSdkRuntimeIdentifier`) and its fallback, on every OS; `PlatformTarget` is ignored |
+| `LabNativeBuildAssets=all` | all |
+| portable publish | all, or the best folder per RID in `LabNativeRuntimeIdentifiers` |
+| .NET Framework | the SDK copies `runtimes/<rid>` files only for .NETCoreApp, and infers `win-x86`/`win-x64` for a net4x exe on Windows; the filter does nothing |
+| `LabNativeFilter=false` | all (opt out) |
 
 ## Run everything
 

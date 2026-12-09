@@ -105,9 +105,7 @@
       ],
       "win-x64": [
         [
-          "Lab.Native:win-arm64",
           "Lab.Native:win-x64",
-          "Lab.Native:win-x86",
           "Lab.Sibling:win-x64",
           "Lab.Unrelated:*"
         ],

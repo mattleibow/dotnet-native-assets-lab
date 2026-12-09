@@ -255,6 +255,8 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
             runnable = rid in ("", host) and arch_ok
             if verb == "run":
                 o["execution"] = "via dotnet run (see step.run)"
+            elif b.get("TargetFrameworkIdentifier") == ".NETFramework":
+                o["execution"] = "not-runnable (.NET Framework output; the probe is .NET-only); file check only"
             elif not runnable:
                 why = f"target {rid or 'portable'}" if rid not in ("", host) else f"PlatformTarget {pt}"
                 o["execution"] = f"not-runnable ({why} on host {host}); file check only"

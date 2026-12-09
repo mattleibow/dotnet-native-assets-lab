@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- No RID; PlatformTarget picks the process architecture, so the host filter follows it. -->
+  <!-- No RID; PlatformTarget only sets the process architecture. The v2 host filter ignores it and keeps the host RID. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>$(LabTargetFramework)</TargetFramework>

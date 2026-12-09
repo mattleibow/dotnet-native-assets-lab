@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    .NET Framework exe, no RID in the project. On Windows the SDK infers RuntimeIdentifier
+    (win-x86 for AnyCPU, win-x64 for PlatformTarget x64); elsewhere there is no RID.
+    Lab.Native only: it has no lib/, so it restores for net48. The shared probe is .NET-only,
+    so outputs are file-checked, never executed.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Native" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>
