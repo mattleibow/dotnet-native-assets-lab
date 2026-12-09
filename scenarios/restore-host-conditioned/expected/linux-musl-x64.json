@@ -1,0 +1,423 @@
+{
+  "host": "linux-musl-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 7642,
+    "outputs": [
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "ee09d618025b12032bb2f2f53f57c78bb1ee91893546e56be40e86e61be49f7b"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "ee09d618025b12032bb2f2f53f57c78bb1ee91893546e56be40e86e61be49f7b"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+        "nativeBytes": 16328,
+        "nativeCount": 1,
+        "outputBytes": 123321,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+        "nativeBytes": 16328,
+        "nativeCount": 1,
+        "outputBytes": 123321,
+        "rid": "",
+        "step": 2,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Release/net10.0/osx-arm64",
+        "nativeBytes": 103,
+        "nativeCount": 1,
+        "outputBytes": 152617,
+        "rid": "osx-arm64",
+        "step": 3,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Release/net10.0/osx-arm64/publish",
+        "nativeBytes": 103,
+        "nativeCount": 1,
+        "outputBytes": 152617,
+        "rid": "osx-arm64",
+        "step": 3,
+        "target": "Publish"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {}
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {}
+          }
+        ],
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+        "nativeBytes": 16431,
+        "nativeCount": 2,
+        "outputBytes": 123350,
+        "rid": "",
+        "step": 5,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "ee09d618025b12032bb2f2f53f57c78bb1ee91893546e56be40e86e61be49f7b"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "ee09d618025b12032bb2f2f53f57c78bb1ee91893546e56be40e86e61be49f7b"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+        "nativeBytes": 16431,
+        "nativeCount": 2,
+        "outputBytes": 123424,
+        "rid": "",
+        "step": 7,
+        "target": "Build"
+      }
+    ],
+    "runs": [
+      {
+        "loadedSha256": {
+          "labnative": "ee09d618025b12032bb2f2f53f57c78bb1ee91893546e56be40e86e61be49f7b"
+        },
+        "step": 2
+      }
+    ]
+  },
+  "packageVersion": "1.0.0",
+  "restoredLabPackages": [
+    "Lab.B.Bare/1.0.0",
+    "Lab.Native.linux-musl-x64/1.0.0"
+  ],
+  "scenario": "restore-host-conditioned",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/restore-host-conditioned/restore-host-conditioned.csproj",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.linux-musl-x64/1.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+                  "provenance": "Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-linux-musl-x64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+                  "provenance": "Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-linux-musl-x64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+          "nativeCount": 1,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64"
+          ],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.linux-musl-x64/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet run --project scenarios/restore-host-conditioned/restore-host-conditioned.csproj",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.linux-musl-x64/1.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "via dotnet run (see step.run)",
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+          "nativeCount": 1,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64"
+          ],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.linux-musl-x64/1.0.0"
+      ],
+      "run": {
+        "exitCode": 0,
+        "result": {
+          "labnative": {
+            "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+            "provenance": "Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+            "status": "loaded",
+            "variant": "Lab.Native.<rid>|real|built-for-linux-musl-x64"
+          },
+          "labsibling": {},
+          "labunrelated": {},
+          "processArchitecture": "X64",
+          "runtimeIdentifier": "linux-musl-x64"
+        }
+      }
+    },
+    {
+      "command": "dotnet publish scenarios/restore-host-conditioned/restore-host-conditioned.csproj -r osx-arm64",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.osx/1.0.0: native runtimes/osx/native/liblabnative.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target osx-arm64 on host linux-musl-x64); file check only",
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Release/net10.0/osx-arm64",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.osx/1.0.0: native runtimes/osx/native/liblabnative.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target osx-arm64 on host linux-musl-x64); file check only",
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Release/net10.0/osx-arm64/publish",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.osx/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet restore scenarios/restore-host-conditioned/restore-host-conditioned.csproj -p:LabSimulatedSdkRid=osx-arm64 -p:RestorePackagesWithLockFile=true -p:NuGetLockFilePath=../../artifacts/scenarios/1.0.0/restore-host-conditioned/out/packages.lock.json",
+      "exitCode": 0,
+      "outputs": [],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.osx/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet build scenarios/restore-host-conditioned/restore-host-conditioned.csproj --no-restore",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.osx/1.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 3,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            },
+            {
+              "exitCode": 3,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+          "nativeCount": 2,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64",
+            "osx"
+          ],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.osx/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet restore scenarios/restore-host-conditioned/restore-host-conditioned.csproj --locked-mode -p:RestorePackagesWithLockFile=true -p:NuGetLockFilePath=../../artifacts/scenarios/1.0.0/restore-host-conditioned/out/packages.lock.json",
+      "exitCode": 1,
+      "outputs": [],
+      "restoredLabPackages": []
+    },
+    {
+      "command": "dotnet build scenarios/restore-host-conditioned/restore-host-conditioned.csproj",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.linux-musl-x64/1.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+                  "provenance": "Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-linux-musl-x64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+                  "provenance": "Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-linux-musl-x64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "linux-musl-x64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/1.0.0/restore-host-conditioned/bin/Debug/net10.0",
+          "nativeCount": 2,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native.linux-musl-x64:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64",
+            "osx"
+          ],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.Bare/1.0.0",
+        "Lab.Native.linux-musl-x64/1.0.0"
+      ]
+    }
+  ]
+}

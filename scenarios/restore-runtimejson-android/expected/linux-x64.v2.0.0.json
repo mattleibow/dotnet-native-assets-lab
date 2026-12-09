@@ -1,0 +1,126 @@
+{
+  "host": "linux-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 6063,
+    "outputs": [
+      {
+        "executions": [],
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Debug/net10.0-android",
+        "nativeBytes": 30644,
+        "nativeCount": 4,
+        "outputBytes": 13057187,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Release/net10.0-android/android-arm64",
+        "nativeBytes": 390,
+        "nativeCount": 3,
+        "outputBytes": 10664551,
+        "rid": "android-arm64",
+        "step": 2,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Release/net10.0-android/android-arm64/publish",
+        "nativeBytes": 390,
+        "nativeCount": 3,
+        "outputBytes": 10646405,
+        "rid": "android-arm64",
+        "step": 2,
+        "target": "Publish"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.B.RuntimeJson/2.0.0",
+    "Lab.Native.linux-bionic-arm64/1.0.0"
+  ],
+  "scenario": "restore-runtimejson-android",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/restore-runtimejson-android/restore-runtimejson-android.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "android-arm64,android-x64",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [],
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Debug/net10.0-android",
+          "nativeCount": 4,
+          "natives": [
+            "com.lab.app-Signed.apk!lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app-Signed.apk!lib/x86_64/liblabnative.so <- Lab.Native.linux-x64:runtimes/linux-x64/native/liblabnative.so (real)",
+            "com.lab.app.apk!lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app.apk!lib/x86_64/liblabnative.so <- Lab.Native.linux-x64:runtimes/linux-x64/native/liblabnative.so (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0",
+        "Lab.Native.linux-bionic-arm64/1.0.0",
+        "Lab.Native.linux-x64/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet publish scenarios/restore-runtimejson-android/restore-runtimejson-android.csproj -r android-arm64 -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "android-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target android-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Release/net10.0-android/android-arm64",
+          "nativeCount": 3,
+          "natives": [
+            "com.lab.app-Signed.aab!base/lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app-Signed.apk!lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app.aab!base/lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "android-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "false",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target android-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson-android/bin/Release/net10.0-android/android-arm64/publish",
+          "nativeCount": 3,
+          "natives": [
+            "com.lab.app-Signed.aab!base/lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app-Signed.apk!lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "com.lab.app.aab!base/lib/arm64-v8a/liblabnative.so <- Lab.Native.linux-bionic-arm64:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0",
+        "Lab.Native.linux-bionic-arm64/1.0.0"
+      ]
+    }
+  ]
+}

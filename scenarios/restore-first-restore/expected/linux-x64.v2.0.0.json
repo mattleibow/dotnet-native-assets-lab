@@ -1,0 +1,66 @@
+{
+  "host": "linux-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 3754,
+    "outputs": [
+      {
+        "executions": [],
+        "folder": "artifacts/scenarios/2.0.0/restore-first-restore/bin/Debug/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 16725,
+        "rid": "",
+        "step": 3,
+        "target": "Build"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.B.AddsRef/2.0.0"
+  ],
+  "scenario": "restore-first-restore",
+  "steps": [
+    {
+      "command": "dotnet restore scenarios/restore-first-restore/restore-first-restore.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [],
+      "restoredLabPackages": [
+        "Lab.B.AddsRef/2.0.0"
+      ]
+    },
+    {
+      "command": "dotnet restore scenarios/restore-first-restore/restore-first-restore.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [],
+      "restoredLabPackages": [
+        "Lab.B.AddsRef/2.0.0"
+      ]
+    },
+    {
+      "command": "dotnet build scenarios/restore-first-restore/restore-first-restore.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "",
+          "UseAppHost": "",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [],
+          "folder": "artifacts/scenarios/2.0.0/restore-first-restore/bin/Debug/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.AddsRef/2.0.0"
+      ]
+    }
+  ]
+}

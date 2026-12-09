@@ -1,0 +1,433 @@
+{
+  "host": "osx-arm64",
+  "metrics": {
+    "labPackageDownloadBytes": 6004,
+    "outputs": [
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {}
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {}
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 152837,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 152837,
+        "rid": "",
+        "step": 2,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "5a48bb4801d8efbf5828ce534be702b9938a1f8365b7c5ede403f8097defa138"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "5a48bb4801d8efbf5828ce534be702b9938a1f8365b7c5ede403f8097defa138"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0/osx-arm64",
+        "nativeBytes": 16800,
+        "nativeCount": 1,
+        "outputBytes": 169741,
+        "rid": "osx-arm64",
+        "step": 3,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {}
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {}
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 152612,
+        "rid": "",
+        "step": 4,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {}
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {}
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/publish",
+        "nativeBytes": 0,
+        "nativeCount": 0,
+        "outputBytes": 152612,
+        "rid": "",
+        "step": 4,
+        "target": "Publish"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/linux-x64",
+        "nativeBytes": 112,
+        "nativeCount": 1,
+        "outputBytes": 106497,
+        "rid": "linux-x64",
+        "step": 5,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/linux-x64/publish",
+        "nativeBytes": 112,
+        "nativeCount": 1,
+        "outputBytes": 106497,
+        "rid": "linux-x64",
+        "step": 5,
+        "target": "Publish"
+      }
+    ],
+    "runs": [
+      {
+        "loadedSha256": {},
+        "step": 2
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.B.RuntimeJson/2.0.0",
+    "Lab.Native.linux-x64/1.0.0"
+  ],
+  "scenario": "restore-runtimejson",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/restore-runtimejson/restore-runtimejson.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 3,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 3,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0"
+      ]
+    },
+    {
+      "command": "dotnet run --project scenarios/restore-runtimejson/restore-runtimejson.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 3,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "execution": "via dotnet run (see step.run)",
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0"
+      ],
+      "run": {
+        "exitCode": 3,
+        "result": {
+          "labnative": {
+            "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+            "status": "failed"
+          },
+          "labsibling": {},
+          "labunrelated": {},
+          "processArchitecture": "Arm64",
+          "runtimeIdentifier": "osx-arm64"
+        }
+      }
+    },
+    {
+      "command": "dotnet build scenarios/restore-runtimejson/restore-runtimejson.csproj -r osx-arm64 -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.osx/1.0.0: native runtimes/osx/native/liblabnative.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-macos-arm64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native.<rid>|real|built-for-macos-arm64"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Debug/net10.0/osx-arm64",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native.osx:runtimes/osx/native/liblabnative.dylib (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0",
+        "Lab.Native.osx/1.0.0"
+      ]
+    },
+    {
+      "command": "dotnet publish scenarios/restore-runtimejson/restore-runtimejson.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 3,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 3,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 3,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 3,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "error": "DllNotFoundException: Unable to load shared library 'labnative' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: ",
+                  "status": "failed"
+                },
+                "labsibling": {},
+                "labunrelated": {},
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/publish",
+          "nativeCount": 0,
+          "natives": [],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0"
+      ]
+    },
+    {
+      "command": "dotnet publish scenarios/restore-runtimejson/restore-runtimejson.csproj -r linux-x64 -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "x64",
+          "RuntimeIdentifier": "linux-x64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.linux-x64/1.0.0: native runtimes/linux-x64/native/liblabnative.so"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target linux-x64 on host osx-arm64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/linux-x64",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.so <- Lab.Native.linux-x64:runtimes/linux-x64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "x64",
+          "RuntimeIdentifier": "linux-x64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native.linux-x64/1.0.0: native runtimes/linux-x64/native/liblabnative.so"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target linux-x64 on host osx-arm64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/restore-runtimejson/bin/Release/net10.0/linux-x64/publish",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.so <- Lab.Native.linux-x64:runtimes/linux-x64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ],
+      "restoredLabPackages": [
+        "Lab.B.RuntimeJson/2.0.0",
+        "Lab.Native.linux-x64/1.0.0"
+      ]
+    }
+  ]
+}
