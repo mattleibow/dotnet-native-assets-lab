@@ -145,3 +145,44 @@ jobs:
             artifacts/results/
             artifacts/feed/*.nupkg
           if-no-files-found: warn
+
+  android:
+    # app-android only (needs the android workload; the hosted image has the Android SDK and JDK).
+    # No emulator: the runner records the natives packed in the .apk/.aab per ABI.
+    name: android (on ubuntu-latest)
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      LAB_ANDROID: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install android workload
+        run: dotnet workload install android --skip-manifest-update || dotnet workload install android
+
+      - name: Build fixture packages
+        run: python eng/lab.py packages
+
+      - name: Run app-android (stock 1.0.0 packages)
+        run: python eng/lab.py run app-android
+
+      - name: Run app-android (2.0.0 package-owned filter prototype)
+        if: success() || failure()
+        run: python eng/lab.py run app-android --version 2.0.0
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-android
+          path: artifacts/results/
+          if-no-files-found: warn

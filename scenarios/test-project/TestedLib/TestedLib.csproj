@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Library under test; the only project with lab PackageReferences. -->
+  <PropertyGroup>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+    <AssemblyName>LabTestedLib</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

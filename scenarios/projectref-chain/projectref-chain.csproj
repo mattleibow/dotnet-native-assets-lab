@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- App -> ChainMid -> ChainLeaf -> Lab.Main + Lab.Unrelated. The app has no PackageReference: the
+       packages (and their buildTransitive targets) reach it only through two ProjectReference hops. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="ChainMid/ChainMid.csproj" />
+  </ItemGroup>
+</Project>

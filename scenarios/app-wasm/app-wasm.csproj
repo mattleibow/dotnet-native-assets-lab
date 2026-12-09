@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <!-- Blazor WebAssembly, record only (browser-wasm; the lab packages ship no browser-wasm natives). -->
+  <PropertyGroup>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(BundledNETCoreAppPackageVersion)" />
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

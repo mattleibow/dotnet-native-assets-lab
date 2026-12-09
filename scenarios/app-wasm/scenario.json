@@ -1,0 +1,17 @@
+{
+  "title": "Blazor WebAssembly build and publish (record only)",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "browser-wasm has no lab natives; record what (if anything) lands in the output."
+    }
+  ]
+}

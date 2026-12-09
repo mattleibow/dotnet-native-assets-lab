@@ -1,0 +1,21 @@
+{
+  "title": "Android app: Debug build and Release publish; natives packed per ABI (no emulator)",
+  "hosts": [
+    "linux-x64"
+  ],
+  "requiresEnv": "LAB_ANDROID",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "publish"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "observe-only",
+      "text": "Which runtimes/<rid> folders the SDK's RID fallback picks for each Android ABI (android-* -> linux-bionic-* -> linux-*)."
+    }
+  ]
+}

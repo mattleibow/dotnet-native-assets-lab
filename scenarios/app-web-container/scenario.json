@@ -1,0 +1,36 @@
+{
+  "title": "Web app published as a container image tarball (-r linux-x64, /t:PublishContainer, no registry)",
+  "hosts": [
+    "linux-x64"
+  ],
+  "steps": [
+    [
+      "publish",
+      "-r",
+      "linux-x64",
+      "-t:PublishContainer"
+    ]
+  ],
+  "claims": [
+    {
+      "source": "expected",
+      "text": "The image gets the same single linux-x64 native set as publish -r linux-x64."
+    }
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "linux-x64": [
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ],
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ]
+      ]
+    }
+  }
+}

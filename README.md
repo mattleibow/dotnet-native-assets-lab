@@ -72,6 +72,16 @@ to `Package:path (real|marker)` **by SHA-256**, not by file name.
 | `incremental-switch` | build, `LabNativeBuildAssets=all`, build, `-r <host>`, run, portable publish |
 | `build-all` | `LabNativeBuildAssets=all` (prototype), build then run |
 | `optin-publish` / `optin-fallback` | `LabNativeRuntimeIdentifiers` (prototype) on portable publish |
+| `projectref-chain` | app -> `ChainMid` -> `ChainLeaf` -> `Lab.Main` + `Lab.Unrelated`; build, run, portable publish, `-r <host>` |
+| `test-project` | xUnit project -> `TestedLib` -> packages; `dotnet test` and `dotnet test -r <host>` (the fact runs the probe in the test host) |
+| `app-web` | ASP.NET Core minimal API that calls its own `/probe` endpoint; build, run, portable publish, `-r <host>` |
+| `app-web-container` | linux-x64 only: `dotnet publish -r linux-x64 -t:PublishContainer` to an image tarball (natives read from its layers) |
+| `app-winforms` | win-x64 only: WinForms app; build, run, `-r win-x64`, `-r win-arm64` |
+| `app-android` | Android app, `dotnet build` and `dotnet publish`; natives read from the `.apk`/`.aab` per ABI. Only when `LAB_ANDROID` is set (CI `android` job) |
+| `app-wasm` | Blazor WebAssembly build and publish (record only) |
+
+`scenario.json` can limit a scenario with `"hosts"` (host RIDs) and `"requiresEnv"` (an environment
+variable); skipped scenarios are listed as skipped in the report.
 
 For every Build/Publish output the runner records the effective properties, the native files with
 their provenance, the `runtimes/` folders, the `deps.json` native entries and whether the .NET
@@ -137,6 +147,10 @@ packed nupkg entry (provenance, compared with expected files) and keeps the raw 
 host-compiled natives are not byte-reproducible across CI runs.
 
 Use `dotnet run --project scenarios/run-no-rid/run-no-rid.csproj` for the `dotnet run` case.
+The app scenarios work the same way, for example `dotnet test scenarios/test-project/test-project.csproj`
+(the test prints `LAB-RESULT`), `dotnet run --project scenarios/app-web/app-web.csproj` (add
+`-- --serve` to keep the web app running and open `/probe`), or, with the android workload installed,
+`dotnet build scenarios/app-android/app-android.csproj` and `unzip -l` on the `.apk` in its `bin` folder.
 `NuGet.config` clears inherited sources, disabled sources and source mappings, and sends everything
 except `Lab.*` to nuget.org through the v2 endpoint (`https://www.nuget.org/api/v2/`).
 
@@ -144,10 +158,11 @@ except `Lab.*` to nuget.org through the v2 endpoint (`https://www.nuget.org/api/
 
 `.github/workflows/desktop-baseline.yml` runs on `ubuntu-latest`, `windows-latest` and
 `macos-latest`, plus an Alpine (`linux-musl-x64`) job that packs and runs inside
-`mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25`. Each job writes its report to the job summary
+`mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25`, and an `android` job that installs the android
+workload and runs `app-android` with `LAB_ANDROID=1`. Each job writes its report to the job summary
 and uploads `results-<os>`.
 
 ## Next
 
 Package-owned output filtering prototypes (static RID table vs SDK RID tasks), per-RID package
-experiments, and Web/WinForms/Android app scenarios.
+experiments, and Mac Catalyst.

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The app-web app published as a container image tarball (no registry, no Docker daemon needed).
+       The tarball is written into the publish folder so the runner inspects the natives in its layers. -->
+  <PropertyGroup>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabOwnProgram>true</LabOwnProgram>
+    <ContainerRepository>labapp</ContainerRepository>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../app-web/Program.cs" Link="Program.cs" />
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+  <Target Name="_LabContainerArchive" BeforeTargets="ComputeContainerConfig">
+    <PropertyGroup>
+      <ContainerArchiveOutputPath>$(PublishDir)labapp-image.tar.gz</ContainerArchiveOutputPath>
+    </PropertyGroup>
+  </Target>
+</Project>

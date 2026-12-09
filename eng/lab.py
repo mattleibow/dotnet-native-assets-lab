@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 from pathlib import Path
 
@@ -144,15 +145,43 @@ def deps_natives(folder: Path):
     return sorted(set(out))
 
 
+def archive_natives(f: Path):
+    """Lab natives packed inside app archives: Android .apk/.aab (zip) and container image tarballs
+    (tar of layer tars). Yields (path inside the archive, bytes)."""
+    if f.suffix in (".apk", ".aab"):
+        with zipfile.ZipFile(f) as z:
+            for n in z.namelist():
+                if NATIVE_RE.match(n.rsplit("/", 1)[-1]):
+                    yield n, z.read(n)
+    elif f.name.endswith((".tar.gz", ".tar")):
+        with tarfile.open(f) as outer:
+            for m in outer.getmembers():
+                if not m.isfile():
+                    continue
+                if NATIVE_RE.match(m.name.rsplit("/", 1)[-1]):
+                    yield m.name, outer.extractfile(m).read()
+                elif m.name.endswith((".tar", ".tar.gz", ".tgz")) or "/blobs/" in m.name or m.name.endswith("layer.tar"):
+                    try:
+                        with tarfile.open(fileobj=outer.extractfile(m)) as layer:
+                            for lm in layer.getmembers():
+                                if lm.isfile() and NATIVE_RE.match(lm.name.rsplit("/", 1)[-1]):
+                                    yield f"{m.name}!{lm.name}", layer.extractfile(lm).read()
+                    except tarfile.TarError:
+                        pass  # config/manifest blobs are not layers
+
+
 def inspect_output(manifest, folder: Path, skip_publish: bool):
-    natives, total = [], 0
+    natives, total = [], []
     for f in sorted(folder.rglob("*")):
         if not f.is_file() or (skip_publish and f.relative_to(folder).parts[0] == "publish"):
             continue
-        total += f.stat().st_size
+        r = f.relative_to(folder).as_posix()
+        total.append(f.stat().st_size)
         if NATIVE_RE.match(f.name):
-            natives.append((f.relative_to(folder).as_posix(), f))
-    native_list = [f"{r} <- {provenance(manifest, sha256(f))}" for r, f in natives]
+            natives.append((r, f.read_bytes()))
+        elif f.suffix in (".apk", ".aab") or f.name.endswith((".tar.gz", ".tar")):
+            natives += [(f"{r}!{n}", data) for n, data in archive_natives(f)]
+    native_list = [f"{r} <- {provenance(manifest, hashlib.sha256(d).hexdigest())}" for r, d in natives]
     runtimes = sorted({r.split("/")[1] for r, _ in natives if r.startswith("runtimes/")})
     return {
         "natives": native_list,
@@ -160,7 +189,7 @@ def inspect_output(manifest, folder: Path, skip_publish: bool):
         "runtimesFolders": runtimes,
         "dotnetRuntimeIncluded": (folder / "System.Private.CoreLib.dll").exists(),
         "depsJsonNatives": deps_natives(folder),
-    }, {"outputBytes": total, "nativeBytes": sum(f.stat().st_size for _, f in natives)}
+    }, {"outputBytes": sum(total), "nativeBytes": sum(len(d) for _, d in natives)}
 
 
 def parse_result(manifest, stdout: str, hashes: dict | None = None):
@@ -367,6 +396,15 @@ def cmd_run(names, version: str) -> int:
     rows, failed = [], 0
     md = [f"# Lab results: host `{host}`, packages {version} ({label})", ""]
     for name in names:
+        spec = json.loads((SCEN / name / "scenario.json").read_text())
+        # Optional scenario.json filters: "hosts" (host RIDs) and "requiresEnv" (e.g. LAB_ANDROID, set by
+        # the job that installs the workload).
+        skip = (f"host {host} not in {spec['hosts']}" if "hosts" in spec and host not in spec["hosts"] else
+                f"{spec['requiresEnv']} not set" if spec.get("requiresEnv") and not os.environ.get(spec["requiresEnv"]) else "")
+        if skip:
+            log(f"scenario {name}: skipped ({skip})")
+            rows.append((name, f"skipped ({skip})"))
+            continue
         log(f"scenario {name}")
         spec, snap = run_scenario(name, host, version, manifest, out_root)
         (out_root / "observed" / f"{name}.json").write_text(json.dumps(snap, indent=2, sort_keys=True) + "\n")

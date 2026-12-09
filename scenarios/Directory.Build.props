@@ -17,6 +17,7 @@
   <ItemGroup>
     <!-- Helper libraries (LabLibrary=true) set their own AssemblyName and do not get the probe. -->
     <Compile Include="$(MSBuildThisFileDirectory)Shared/LabProbe.cs" Link="LabProbe.cs" Condition="'$(LabLibrary)' != 'true'" />
-    <Compile Include="$(MSBuildThisFileDirectory)Shared/Program.cs" Link="Program.cs" Condition="'$(LabLibrary)' != 'true'" />
+    <!-- App scenarios with their own entry point (web, WinForms) set LabOwnProgram=true and keep the probe. -->
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/Program.cs" Link="Program.cs" Condition="'$(LabLibrary)' != 'true' and '$(LabOwnProgram)' != 'true'" />
   </ItemGroup>
 </Project>

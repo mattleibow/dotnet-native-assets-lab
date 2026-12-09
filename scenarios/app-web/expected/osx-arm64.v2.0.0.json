@@ -1,0 +1,676 @@
+{
+  "host": "osx-arm64",
+  "metrics": {
+    "labPackageDownloadBytes": 29274,
+    "outputs": [
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Debug/net10.0",
+        "nativeBytes": 50874,
+        "nativeCount": 7,
+        "outputBytes": 237040,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Debug/net10.0",
+        "nativeBytes": 50874,
+        "nativeCount": 7,
+        "outputBytes": 237040,
+        "rid": "",
+        "step": 2,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0",
+        "nativeBytes": 52016,
+        "nativeCount": 18,
+        "outputBytes": 114646,
+        "rid": "",
+        "step": 3,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/publish",
+        "nativeBytes": 52016,
+        "nativeCount": 18,
+        "outputBytes": 115130,
+        "rid": "",
+        "step": 3,
+        "target": "Publish"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/osx-arm64",
+        "nativeBytes": 50440,
+        "nativeCount": 3,
+        "outputBytes": 234466,
+        "rid": "osx-arm64",
+        "step": 4,
+        "target": "Build"
+      },
+      {
+        "executions": [
+          {
+            "how": "apphost",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          },
+          {
+            "how": "dotnet LabApp.dll",
+            "loadedSha256": {
+              "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+              "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+              "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+            }
+          }
+        ],
+        "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/osx-arm64/publish",
+        "nativeBytes": 50440,
+        "nativeCount": 3,
+        "outputBytes": 234468,
+        "rid": "osx-arm64",
+        "step": 4,
+        "target": "Publish"
+      }
+    ],
+    "runs": [
+      {
+        "loadedSha256": {
+          "labnative": "f3849ed9915c9ef23650d81d7ebec51c1fd1f23d975b53bf954e029931cd124e",
+          "labsibling": "ee4fa089e4d761d83df8fad1374b0d37760ac47a16dbb97f0d20850a40eb6fe6",
+          "labunrelated": "738ebde5657fd263a16fa08c3f921962d8d4c1bacb3fc3e8615c63d7c1e6ebd0"
+        },
+        "step": 2
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/2.0.0",
+    "Lab.Native/2.0.0",
+    "Lab.Sibling/2.0.0",
+    "Lab.Unrelated/2.0.0"
+  ],
+  "scenario": "app-web",
+  "steps": [
+    {
+      "command": "dotnet build scenarios/app-web/app-web.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/osx/native/liblabsibling.dylib (rid=osx)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-x64/native/liblabunrelated.dylib (rid=osx-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/osx/native/liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "runtimes/osx/native/liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "runtimes/osx-arm64/native/liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/osx/native/liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "runtimes/osx/native/liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "runtimes/osx-arm64/native/liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Debug/net10.0",
+          "nativeCount": 7,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
+            "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "runtimes/osx/native/liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+            "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64",
+            "linux-x64",
+            "osx",
+            "osx-arm64",
+            "osx-x64",
+            "win-x64"
+          ],
+          "target": "Build"
+        }
+      ]
+    },
+    {
+      "command": "dotnet run --project scenarios/app-web/app-web.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/osx/native/liblabsibling.dylib (rid=osx)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-x64/native/liblabunrelated.dylib (rid=osx-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "via dotnet run (see step.run)",
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Debug/net10.0",
+          "nativeCount": 7,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
+            "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "runtimes/osx/native/liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+            "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64",
+            "linux-x64",
+            "osx",
+            "osx-arm64",
+            "osx-x64",
+            "win-x64"
+          ],
+          "target": "Build"
+        }
+      ],
+      "run": {
+        "exitCode": 0,
+        "result": {
+          "labnative": {
+            "loadedFrom": "runtimes/osx/native/liblabnative.dylib",
+            "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "status": "loaded",
+            "variant": "Lab.Native|real|built-for-macos-arm64"
+          },
+          "labsibling": {
+            "loadedFrom": "runtimes/osx/native/liblabsibling.dylib",
+            "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "status": "loaded",
+            "variant": "Lab.Sibling|real|built-for-macos-arm64"
+          },
+          "labunrelated": {
+            "loadedFrom": "runtimes/osx-arm64/native/liblabunrelated.dylib",
+            "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+            "status": "loaded",
+            "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+          },
+          "processArchitecture": "Arm64",
+          "runtimeIdentifier": "osx-arm64"
+        }
+      }
+    },
+    {
+      "command": "dotnet publish scenarios/app-web/app-web.csproj -p:UseAppHost=false -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "false",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-arm64/native/liblabnative.so (rid=linux-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-bionic-arm64/native/liblabnative.so (rid=linux-bionic-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-arm64/native/liblabnative.so (rid=linux-musl-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabnative.so (rid=linux-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-arm64/native/labnative.dll (rid=win-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x64/native/labnative.dll (rid=win-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x86/native/labnative.dll (rid=win-x86)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabsibling.so (rid=linux-musl-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabsibling.so (rid=linux-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/osx/native/liblabsibling.dylib (rid=osx)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/win-x64/native/labsibling.dll (rid=win-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-x64/native/liblabunrelated.dylib (rid=osx-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/osx/native/liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "runtimes/osx/native/liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "runtimes/osx-arm64/native/liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0",
+          "nativeCount": 18,
+          "natives": [
+            "runtimes/linux-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-bionic-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-x64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-musl-x64/native/liblabsibling.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
+            "runtimes/linux-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (marker)",
+            "runtimes/linux-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (marker)",
+            "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "runtimes/osx/native/liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+            "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
+            "runtimes/win-arm64/native/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
+            "runtimes/win-x64/native/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (marker)",
+            "runtimes/win-x64/native/labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (marker)",
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)",
+            "runtimes/win-x86/native/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-arm64",
+            "linux-bionic-arm64",
+            "linux-musl-arm64",
+            "linux-musl-x64",
+            "linux-x64",
+            "osx",
+            "osx-arm64",
+            "osx-x64",
+            "win-arm64",
+            "win-x64",
+            "win-x86"
+          ],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "false",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-arm64/native/liblabnative.so (rid=linux-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-bionic-arm64/native/liblabnative.so (rid=linux-bionic-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-arm64/native/liblabnative.so (rid=linux-musl-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabnative.so (rid=linux-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/osx/native/liblabnative.dylib (rid=osx)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-arm64/native/labnative.dll (rid=win-arm64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x64/native/labnative.dll (rid=win-x64)",
+            "Lab.Native/2.0.0: runtimeTarget runtimes/win-x86/native/labnative.dll (rid=win-x86)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabsibling.so (rid=linux-musl-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabsibling.so (rid=linux-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/osx/native/liblabsibling.dylib (rid=osx)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/win-x64/native/labsibling.dll (rid=win-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-x64/native/liblabunrelated.dylib (rid=osx-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "runtimes/osx/native/liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "runtimes/osx/native/liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "runtimes/osx-arm64/native/liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/publish",
+          "nativeCount": 18,
+          "natives": [
+            "runtimes/linux-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-bionic-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-arm64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-arm64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-x64/native/liblabnative.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-musl-x64/native/liblabsibling.so (marker)",
+            "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (marker)",
+            "runtimes/linux-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-x64/native/liblabnative.so (marker)",
+            "runtimes/linux-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-x64/native/liblabsibling.so (marker)",
+            "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
+            "runtimes/osx/native/liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "runtimes/osx/native/liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+            "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
+            "runtimes/win-arm64/native/labnative.dll <- Lab.Native:runtimes/win-arm64/native/labnative.dll (marker)",
+            "runtimes/win-x64/native/labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (marker)",
+            "runtimes/win-x64/native/labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (marker)",
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)",
+            "runtimes/win-x86/native/labnative.dll <- Lab.Native:runtimes/win-x86/native/labnative.dll (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-arm64",
+            "linux-bionic-arm64",
+            "linux-musl-arm64",
+            "linux-musl-x64",
+            "linux-x64",
+            "osx",
+            "osx-arm64",
+            "osx-x64",
+            "win-arm64",
+            "win-x64",
+            "win-x86"
+          ],
+          "target": "Publish"
+        }
+      ]
+    },
+    {
+      "command": "dotnet publish scenarios/app-web/app-web.csproj -r osx-arm64 -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: native runtimes/osx/native/liblabnative.dylib",
+            "Lab.Sibling/2.0.0: native runtimes/osx/native/liblabsibling.dylib",
+            "Lab.Unrelated/2.0.0: native runtimes/osx-arm64/native/liblabunrelated.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/osx-arm64",
+          "nativeCount": 3,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: native runtimes/osx/native/liblabnative.dylib",
+            "Lab.Sibling/2.0.0: native runtimes/osx/native/liblabsibling.dylib",
+            "Lab.Unrelated/2.0.0: native runtimes/osx-arm64/native/liblabunrelated.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            },
+            {
+              "exitCode": 0,
+              "how": "dotnet LabApp.dll",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "liblabnative.dylib",
+                  "provenance": "Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-macos-arm64"
+                },
+                "labsibling": {
+                  "loadedFrom": "liblabsibling.dylib",
+                  "provenance": "Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-macos-arm64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "liblabunrelated.dylib",
+                  "provenance": "Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-macos-arm64"
+                },
+                "processArchitecture": "Arm64",
+                "runtimeIdentifier": "osx-arm64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/app-web/bin/Release/net10.0/osx-arm64/publish",
+          "nativeCount": 3,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (real)",
+            "liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (real)",
+            "liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ]
+    }
+  ]
+}

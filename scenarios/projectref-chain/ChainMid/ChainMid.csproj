@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Middle library: no packages of its own. -->
+  <PropertyGroup>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabLibrary>true</LabLibrary>
+    <AssemblyName>LabChainMid</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ChainLeaf/ChainLeaf.csproj" />
+  </ItemGroup>
+</Project>
