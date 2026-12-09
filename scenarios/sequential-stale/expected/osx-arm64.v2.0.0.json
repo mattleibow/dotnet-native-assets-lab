@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/sequential-stale/bin/Debug/net10.0",
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/2.0.0/sequential-stale/bin/Release/net10.0",
         "nativeBytes": 52016,
         "nativeCount": 18,
-        "outputBytes": 95520,
+        "outputBytes": 95516,
         "rid": "",
         "step": 2,
         "target": "Build"
@@ -25,7 +25,7 @@
         "folder": "artifacts/scenarios/2.0.0/sequential-stale/pub",
         "nativeBytes": 52016,
         "nativeCount": 18,
-        "outputBytes": 95520,
+        "outputBytes": 95516,
         "rid": "",
         "step": 2,
         "target": "Publish"

@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 22293,
+    "labPackageDownloadBytes": 22296,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/optin-fallback/bin/Release/net10.0",

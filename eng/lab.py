@@ -247,7 +247,8 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
             if verb == "run":
                 o["execution"] = "via dotnet run (see step.run)"
             elif not runnable:
-                o["execution"] = f"not-runnable (target {rid or 'portable'}/{pt or 'anycpu'} on host {host}); file check only"
+                why = f"target {rid or 'portable'}" if rid not in ("", host) else f"PlatformTarget {pt}"
+                o["execution"] = f"not-runnable ({why} on host {host}); file check only"
             elif folder.exists():
                 o["executions"] = execute(manifest, folder, b, logs, f"step{i}-{j}")
             step["outputs"].append(o)

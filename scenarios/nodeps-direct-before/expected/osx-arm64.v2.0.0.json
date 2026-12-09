@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 35441,
+    "labPackageDownloadBytes": 35453,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/nodeps-direct-before/bin/Debug/net10.0",

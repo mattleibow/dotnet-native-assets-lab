@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64",
@@ -47,7 +47,7 @@
             "Lab.Native/2.0.0: native runtimes/linux-bionic-arm64/native/liblabnative.so"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target linux-bionic-arm64/arm64 on host osx-arm64); file check only",
+          "execution": "not-runnable (target linux-bionic-arm64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64",
           "nativeCount": 1,
           "natives": [
@@ -67,7 +67,7 @@
             "Lab.Native/2.0.0: native runtimes/linux-bionic-arm64/native/liblabnative.so"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target linux-bionic-arm64/arm64 on host osx-arm64); file check only",
+          "execution": "not-runnable (target linux-bionic-arm64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64/publish",
           "nativeCount": 1,
           "natives": [

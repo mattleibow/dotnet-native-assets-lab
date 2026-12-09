@@ -1,0 +1,82 @@
+{
+  "host": "linux-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 31151,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64",
+        "nativeBytes": 111,
+        "nativeCount": 1,
+        "outputBytes": 311891,
+        "rid": "linux-bionic-arm64",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64/publish",
+        "nativeBytes": 111,
+        "nativeCount": 1,
+        "outputBytes": 311891,
+        "rid": "linux-bionic-arm64",
+        "step": 1,
+        "target": "Publish"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/2.0.0",
+    "Lab.Native/2.0.0",
+    "Lab.Sibling/2.0.0",
+    "Lab.Unrelated/2.0.0"
+  ],
+  "scenario": "publish-linux-bionic-arm64",
+  "steps": [
+    {
+      "command": "dotnet publish scenarios/publish-linux-bionic-arm64/publish-linux-bionic-arm64.csproj -r linux-bionic-arm64 -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "linux-bionic-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: native runtimes/linux-bionic-arm64/native/liblabnative.so"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target linux-bionic-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.so <- Lab.Native:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "linux-bionic-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: native runtimes/linux-bionic-arm64/native/liblabnative.so"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target linux-bionic-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/2.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64/publish",
+          "nativeCount": 1,
+          "natives": [
+            "liblabnative.so <- Lab.Native:runtimes/linux-bionic-arm64/native/liblabnative.so (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ]
+    }
+  ]
+}

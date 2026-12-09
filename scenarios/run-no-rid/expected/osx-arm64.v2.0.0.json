@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/run-no-rid/bin/Debug/net10.0",

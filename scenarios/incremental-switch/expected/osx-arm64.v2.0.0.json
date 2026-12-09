@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/incremental-switch/bin/Debug/net10.0",
@@ -34,7 +34,7 @@
         "folder": "artifacts/scenarios/2.0.0/incremental-switch/bin/Debug/net10.0/osx-arm64",
         "nativeBytes": 50440,
         "nativeCount": 3,
-        "outputBytes": 215569,
+        "outputBytes": 215565,
         "rid": "osx-arm64",
         "step": 4,
         "target": "Build"
@@ -43,7 +43,7 @@
         "folder": "artifacts/scenarios/2.0.0/incremental-switch/bin/Debug/net10.0",
         "nativeBytes": 102456,
         "nativeCount": 21,
-        "outputBytes": 434077,
+        "outputBytes": 434073,
         "rid": "",
         "step": 5,
         "target": "Build"

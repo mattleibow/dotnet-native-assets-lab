@@ -1,7 +1,7 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/build-platform/out/x64",
@@ -25,7 +25,7 @@
         "folder": "artifacts/scenarios/2.0.0/build-platform/out/arm64",
         "nativeBytes": 50874,
         "nativeCount": 7,
-        "outputBytes": 92130,
+        "outputBytes": 92126,
         "rid": "",
         "step": 3,
         "target": "Build"
@@ -62,7 +62,7 @@
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target portable/x64 on host osx-arm64); file check only",
+          "execution": "not-runnable (PlatformTarget x64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/build-platform/out/x64",
           "nativeCount": 7,
           "natives": [
@@ -118,7 +118,7 @@
             "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target portable/x86 on host osx-arm64); file check only",
+          "execution": "not-runnable (PlatformTarget x86 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/build-platform/out/x86",
           "nativeCount": 18,
           "natives": [

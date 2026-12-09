@@ -51,7 +51,11 @@ public static unsafe class LabProbe
                 entry["loadedFrom"] = full.StartsWith(baseDir, StringComparison.OrdinalIgnoreCase)
                     ? Path.GetRelativePath(baseDir, full).Replace('\\', '/')
                     : full;
+#if NET9_0_OR_GREATER
                 entry["sha256"] = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(full)));
+#else
+                entry["sha256"] = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(full))).ToLowerInvariant();
+#endif
             }
         }
         catch (Exception ex)

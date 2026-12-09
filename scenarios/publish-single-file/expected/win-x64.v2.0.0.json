@@ -1,0 +1,140 @@
+{
+  "host": "win-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 185711,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/2.0.0/publish-single-file/bin/Release/net10.0/win-x64",
+        "nativeBytes": 310784,
+        "nativeCount": 3,
+        "outputBytes": 80930947,
+        "rid": "win-x64",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/2.0.0/publish-single-file/bin/Release/net10.0/win-x64/publish",
+        "nativeBytes": 310784,
+        "nativeCount": 3,
+        "outputBytes": 73898878,
+        "rid": "win-x64",
+        "step": 1,
+        "target": "Publish"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/2.0.0",
+    "Lab.Native/2.0.0",
+    "Lab.Sibling/2.0.0",
+    "Lab.Unrelated/2.0.0"
+  ],
+  "scenario": "publish-single-file",
+  "steps": [
+    {
+      "command": "dotnet publish scenarios/publish-single-file/publish-single-file.csproj -r win-x64 --self-contained -p:PublishSingleFile=true -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "x64",
+          "RuntimeIdentifier": "win-x64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: native runtimes/win-x64/native/labnative.dll",
+            "Lab.Sibling/2.0.0: native runtimes/win-x64/native/labsibling.dll",
+            "Lab.Unrelated/2.0.0: native runtimes/win-x64/native/labunrelated.dll"
+          ],
+          "dotnetRuntimeIncluded": true,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "labnative.DLL",
+                  "provenance": "Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-windows-x64"
+                },
+                "labsibling": {
+                  "loadedFrom": "labsibling.DLL",
+                  "provenance": "Lab.Sibling:runtimes/win-x64/native/labsibling.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-windows-x64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "labunrelated.DLL",
+                  "provenance": "Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-windows-x64"
+                },
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "win-x64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/publish-single-file/bin/Release/net10.0/win-x64",
+          "nativeCount": 3,
+          "natives": [
+            "labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+            "labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (real)",
+            "labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "x64",
+          "RuntimeIdentifier": "win-x64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "true",
+          "UseAppHost": "true",
+          "depsJsonNatives": [],
+          "dotnetRuntimeIncluded": false,
+          "executions": [
+            {
+              "exitCode": 0,
+              "how": "apphost",
+              "result": {
+                "labnative": {
+                  "loadedFrom": "labnative.DLL",
+                  "provenance": "Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Native|real|built-for-windows-x64"
+                },
+                "labsibling": {
+                  "loadedFrom": "labsibling.DLL",
+                  "provenance": "Lab.Sibling:runtimes/win-x64/native/labsibling.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Sibling|real|built-for-windows-x64"
+                },
+                "labunrelated": {
+                  "loadedFrom": "labunrelated.DLL",
+                  "provenance": "Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)",
+                  "status": "loaded",
+                  "variant": "Lab.Unrelated|real|built-for-windows-x64"
+                },
+                "processArchitecture": "X64",
+                "runtimeIdentifier": "win-x64"
+              }
+            }
+          ],
+          "folder": "artifacts/scenarios/2.0.0/publish-single-file/bin/Release/net10.0/win-x64/publish",
+          "nativeCount": 3,
+          "natives": [
+            "labnative.dll <- Lab.Native:runtimes/win-x64/native/labnative.dll (real)",
+            "labsibling.dll <- Lab.Sibling:runtimes/win-x64/native/labsibling.dll (real)",
+            "labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (real)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 19780,
+    "labPackageDownloadBytes": 19782,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/publish-single-file/bin/Release/net10.0/osx-arm64",
         "nativeBytes": 50440,
         "nativeCount": 3,
-        "outputBytes": 86857007,
+        "outputBytes": 86857003,
         "rid": "osx-arm64",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/1.0.0/publish-single-file/bin/Release/net10.0/osx-arm64/publish",
         "nativeBytes": 50440,
         "nativeCount": 3,
-        "outputBytes": 80177959,
+        "outputBytes": 80177955,
         "rid": "osx-arm64",
         "step": 1,
         "target": "Publish"

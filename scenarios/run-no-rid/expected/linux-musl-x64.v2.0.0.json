@@ -1,0 +1,96 @@
+{
+  "host": "linux-musl-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 32148,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/2.0.0/run-no-rid/bin/Debug/net10.0",
+        "nativeBytes": 49416,
+        "nativeCount": 7,
+        "outputBytes": 169366,
+        "rid": "",
+        "step": 1,
+        "target": "Build"
+      }
+    ]
+  },
+  "packageVersion": "2.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/2.0.0",
+    "Lab.Native/2.0.0",
+    "Lab.Sibling/2.0.0",
+    "Lab.Unrelated/2.0.0"
+  ],
+  "scenario": "run-no-rid",
+  "steps": [
+    {
+      "command": "dotnet run --project scenarios/run-no-rid/run-no-rid.csproj -p:LabPackageVersion=2.0.0",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Debug",
+          "PlatformTarget": "",
+          "RuntimeIdentifier": "",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabnative.so (rid=linux-musl-x64)",
+            "Lab.Sibling/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabsibling.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-musl-x64/native/liblabunrelated.so (rid=linux-musl-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/linux-x64/native/liblabunrelated.so (rid=linux-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-arm64/native/liblabunrelated.dylib (rid=osx-arm64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/osx-x64/native/liblabunrelated.dylib (rid=osx-x64)",
+            "Lab.Unrelated/2.0.0: runtimeTarget runtimes/win-x64/native/labunrelated.dll (rid=win-x64)"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "via dotnet run (see step.run)",
+          "folder": "artifacts/scenarios/2.0.0/run-no-rid/bin/Debug/net10.0",
+          "nativeCount": 7,
+          "natives": [
+            "runtimes/linux-musl-x64/native/liblabnative.so <- Lab.Native:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+            "runtimes/linux-musl-x64/native/liblabsibling.so <- Lab.Sibling:runtimes/linux-musl-x64/native/liblabsibling.so (real)",
+            "runtimes/linux-musl-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (real)",
+            "runtimes/linux-x64/native/liblabunrelated.so <- Lab.Unrelated:runtimes/linux-x64/native/liblabunrelated.so (marker)",
+            "runtimes/osx-arm64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)",
+            "runtimes/osx-x64/native/liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-x64/native/liblabunrelated.dylib (marker)",
+            "runtimes/win-x64/native/labunrelated.dll <- Lab.Unrelated:runtimes/win-x64/native/labunrelated.dll (marker)"
+          ],
+          "runtimesFolders": [
+            "linux-musl-x64",
+            "linux-x64",
+            "osx-arm64",
+            "osx-x64",
+            "win-x64"
+          ],
+          "target": "Build"
+        }
+      ],
+      "run": {
+        "exitCode": 0,
+        "result": {
+          "labnative": {
+            "loadedFrom": "runtimes/linux-musl-x64/native/liblabnative.so",
+            "provenance": "Lab.Native:runtimes/linux-musl-x64/native/liblabnative.so (real)",
+            "status": "loaded",
+            "variant": "Lab.Native|real|built-for-linux-musl-x64"
+          },
+          "labsibling": {
+            "loadedFrom": "runtimes/linux-musl-x64/native/liblabsibling.so",
+            "provenance": "Lab.Sibling:runtimes/linux-musl-x64/native/liblabsibling.so (real)",
+            "status": "loaded",
+            "variant": "Lab.Sibling|real|built-for-linux-musl-x64"
+          },
+          "labunrelated": {
+            "loadedFrom": "runtimes/linux-musl-x64/native/liblabunrelated.so",
+            "provenance": "Lab.Unrelated:runtimes/linux-musl-x64/native/liblabunrelated.so (real)",
+            "status": "loaded",
+            "variant": "Lab.Unrelated|real|built-for-linux-musl-x64"
+          },
+          "processArchitecture": "X64",
+          "runtimeIdentifier": "linux-musl-x64"
+        }
+      }
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 28530,
+    "labPackageDownloadBytes": 28542,
     "outputs": [
       {
         "folder": "artifacts/scenarios/2.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64",
         "nativeBytes": 329,
         "nativeCount": 3,
-        "outputBytes": 118949,
+        "outputBytes": 118945,
         "rid": "linux-musl-x64",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/2.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64/publish",
         "nativeBytes": 329,
         "nativeCount": 3,
-        "outputBytes": 118949,
+        "outputBytes": 118945,
         "rid": "linux-musl-x64",
         "step": 1,
         "target": "Publish"
@@ -49,7 +49,7 @@
             "Lab.Unrelated/2.0.0: native runtimes/linux-musl-x64/native/liblabunrelated.so"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target linux-musl-x64/x64 on host osx-arm64); file check only",
+          "execution": "not-runnable (target linux-musl-x64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64",
           "nativeCount": 3,
           "natives": [
@@ -73,7 +73,7 @@
             "Lab.Unrelated/2.0.0: native runtimes/linux-musl-x64/native/liblabunrelated.so"
           ],
           "dotnetRuntimeIncluded": false,
-          "execution": "not-runnable (target linux-musl-x64/x64 on host osx-arm64); file check only",
+          "execution": "not-runnable (target linux-musl-x64 on host osx-arm64); file check only",
           "folder": "artifacts/scenarios/2.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64/publish",
           "nativeCount": 3,
           "natives": [

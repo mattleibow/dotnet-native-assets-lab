@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 19539,
+    "labPackageDownloadBytes": 19782,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/build-cross/bin/Debug/net10.0/linux-x64",
         "nativeBytes": 314,
         "nativeCount": 3,
-        "outputBytes": 118962,
+        "outputBytes": 119062,
         "rid": "linux-x64",
         "step": 1,
         "target": "Build"

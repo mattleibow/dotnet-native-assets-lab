@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 19539,
+    "labPackageDownloadBytes": 19782,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64",
         "nativeBytes": 111,
         "nativeCount": 1,
-        "outputBytes": 311895,
+        "outputBytes": 311991,
         "rid": "linux-bionic-arm64",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/1.0.0/publish-linux-bionic-arm64/bin/Release/net10.0/linux-bionic-arm64/publish",
         "nativeBytes": 111,
         "nativeCount": 1,
-        "outputBytes": 311895,
+        "outputBytes": 311991,
         "rid": "linux-bionic-arm64",
         "step": 1,
         "target": "Publish"
