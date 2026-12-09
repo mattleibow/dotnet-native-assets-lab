@@ -1,6 +1,7 @@
 <Project>
   <!-- Shared by every scenario app. Scenario-specific RID settings live in each <name>.csproj. -->
   <PropertyGroup>
+    <LabTargetFramework Condition="'$(LabTargetFramework)' == ''">net10.0</LabTargetFramework>
     <LabPackageVersion Condition="'$(LabPackageVersion)' == ''">1.0.0</LabPackageVersion>
     <LabScenarioArtifacts>$(MSBuildThisFileDirectory)../artifacts/scenarios/$(LabPackageVersion)/$(MSBuildProjectName)/</LabScenarioArtifacts>
     <BaseOutputPath>$(LabScenarioArtifacts)bin/</BaseOutputPath>

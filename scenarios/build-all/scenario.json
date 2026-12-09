@@ -1,0 +1,28 @@
+{
+  "title": "RID-less build with LabNativeBuildAssets=all, then run",
+  "steps": [
+    [
+      "build"
+    ],
+    [
+      "run"
+    ]
+  ],
+  "claims": [],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  }
+}

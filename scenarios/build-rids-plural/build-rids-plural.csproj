@@ -2,7 +2,7 @@
   <!-- Plural RIDs (host and a cross RID), no singular RID. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
     <RuntimeIdentifiers>$(NETCoreSdkRuntimeIdentifier);$(LabCrossRid)</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>

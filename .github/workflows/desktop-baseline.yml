@@ -44,8 +44,12 @@ jobs:
       - name: Build fixture packages
         run: python eng/lab.py packages
 
-      - name: Run scenarios
+      - name: Run scenarios (stock 1.0.0 packages)
         run: python eng/lab.py run
+
+      - name: Run scenarios (2.0.0 package-owned filter prototype)
+        if: success() || failure()
+        run: python eng/lab.py run --version 2.0.0
 
       - name: Upload results
         if: always()
@@ -55,6 +59,63 @@ jobs:
           path: |
             artifacts/results/
             artifacts/feed/*.nupkg
+          if-no-files-found: warn
+
+  sdk-compat:
+    # The 2.0.0 prototype on other SDKs. Packages are packed with the pinned SDK 10, then global.json is
+    # switched to the leg's SDK. Results are labelled sdkN and only the native-set gate applies.
+    name: sdk${{ matrix.sdk }} ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        sdk: ['8', '9', '11']
+    runs-on: ${{ matrix.os }}
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      PYTHONIOENCODING: utf-8
+      LAB_LABEL: sdk${{ matrix.sdk }}
+      LabTargetFramework: net${{ matrix.sdk }}.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-version: ${{ matrix.sdk }}.0.x
+          dotnet-quality: ${{ matrix.sdk == '11' && 'preview' || 'ga' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: MSVC environment (host native library)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build fixture packages (SDK 10)
+        shell: bash
+        # SDK 10 cannot target net11.0; a net10.0 package is consumed by the net11.0 apps.
+        run: |
+          LabTargetFramework=net$(( ${{ matrix.sdk }} > 10 ? 10 : ${{ matrix.sdk }} )).0 python eng/lab.py packages
+
+      - name: Switch global.json to SDK ${{ matrix.sdk }}
+        shell: bash
+        run: |
+          v=$(dotnet --list-sdks | grep "^${{ matrix.sdk }}\." | tail -1 | cut -d' ' -f1)
+          echo "{\"sdk\":{\"version\":\"$v\",\"rollForward\":\"disable\"}}" > global.json
+          cat global.json && dotnet --version
+
+      - name: Run scenarios (2.0.0 prototype)
+        run: python eng/lab.py run --version 2.0.0
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-sdk${{ matrix.sdk }}-${{ matrix.os }}
+          path: artifacts/results/
           if-no-files-found: warn
 
   alpine:
@@ -69,7 +130,7 @@ jobs:
           docker run --rm -v "$PWD:/w" -w /w \
             -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 -e GITHUB_STEP_SUMMARY=/w/artifacts/summary.md \
             mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25 \
-            sh -c 'apk add -q python3 gcc musl-dev && mkdir -p artifacts && dotnet --info && python3 eng/lab.py packages && python3 eng/lab.py run'
+            sh -c 'apk add -q python3 gcc musl-dev && mkdir -p artifacts && dotnet --info && python3 eng/lab.py packages && { python3 eng/lab.py run; a=$?; python3 eng/lab.py run --version 2.0.0; b=$?; exit $((a|b)); }'
 
       - name: Job summary
         if: always()

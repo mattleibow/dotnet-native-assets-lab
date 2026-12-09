@@ -25,6 +25,12 @@
     <None Include="runtimes/**/*" Condition="'$(LabHostFolder)' == ''" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <!-- 2.0.0 prototype: package-owned native asset policy (see build/Lab.NativeAssets.targets). -->
+  <ItemGroup Condition="'$(LabNativeAssetsPolicy)' == 'true' and Exists('buildTransitive/$(PackageId).targets')">
+    <None Include="buildTransitive/$(PackageId).targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" />
+    <None Include="$(MSBuildThisFileDirectory)build/Lab.NativeAssets.targets" Pack="true" PackagePath="buildTransitive/Lab.NativeAssets.targets" />
+  </ItemGroup>
+
   <Target Name="LabCompileHostNative" Condition="'$(LabHostFolder)' != ''">
     <ItemGroup>
       <_LabMarker Include="runtimes/$(LabHostFolder)/native/*" />

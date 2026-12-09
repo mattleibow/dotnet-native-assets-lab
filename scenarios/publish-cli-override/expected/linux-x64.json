@@ -1,0 +1,90 @@
+{
+  "host": "linux-x64",
+  "metrics": {
+    "labPackageDownloadBytes": 22394,
+    "outputs": [
+      {
+        "folder": "artifacts/scenarios/1.0.0/publish-cli-override/bin/Release/net10.0/osx-arm64",
+        "nativeBytes": 311,
+        "nativeCount": 3,
+        "outputBytes": 165119,
+        "rid": "osx-arm64",
+        "step": 1,
+        "target": "Build"
+      },
+      {
+        "folder": "artifacts/scenarios/1.0.0/publish-cli-override/bin/Release/net10.0/osx-arm64/publish",
+        "nativeBytes": 311,
+        "nativeCount": 3,
+        "outputBytes": 165119,
+        "rid": "osx-arm64",
+        "step": 1,
+        "target": "Publish"
+      }
+    ]
+  },
+  "packageVersion": "1.0.0",
+  "restoredLabPackages": [
+    "Lab.Main/1.0.0",
+    "Lab.Native/1.0.0",
+    "Lab.Sibling/1.0.0",
+    "Lab.Unrelated/1.0.0"
+  ],
+  "scenario": "publish-cli-override",
+  "steps": [
+    {
+      "command": "dotnet publish scenarios/publish-cli-override/publish-cli-override.csproj -r osx-arm64",
+      "exitCode": 0,
+      "outputs": [
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/1.0.0: native runtimes/osx/native/liblabnative.dylib",
+            "Lab.Sibling/1.0.0: native runtimes/osx/native/liblabsibling.dylib",
+            "Lab.Unrelated/1.0.0: native runtimes/osx-arm64/native/liblabunrelated.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target osx-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/1.0.0/publish-cli-override/bin/Release/net10.0/osx-arm64",
+          "nativeCount": 3,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (marker)",
+            "liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (marker)",
+            "liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Build"
+        },
+        {
+          "Configuration": "Release",
+          "PlatformTarget": "arm64",
+          "RuntimeIdentifier": "osx-arm64",
+          "RuntimeIdentifiers": "",
+          "SelfContained": "false",
+          "UseAppHost": "true",
+          "depsJsonNatives": [
+            "Lab.Native/1.0.0: native runtimes/osx/native/liblabnative.dylib",
+            "Lab.Sibling/1.0.0: native runtimes/osx/native/liblabsibling.dylib",
+            "Lab.Unrelated/1.0.0: native runtimes/osx-arm64/native/liblabunrelated.dylib"
+          ],
+          "dotnetRuntimeIncluded": false,
+          "execution": "not-runnable (target osx-arm64 on host linux-x64); file check only",
+          "folder": "artifacts/scenarios/1.0.0/publish-cli-override/bin/Release/net10.0/osx-arm64/publish",
+          "nativeCount": 3,
+          "natives": [
+            "liblabnative.dylib <- Lab.Native:runtimes/osx/native/liblabnative.dylib (marker)",
+            "liblabsibling.dylib <- Lab.Sibling:runtimes/osx/native/liblabsibling.dylib (marker)",
+            "liblabunrelated.dylib <- Lab.Unrelated:runtimes/osx-arm64/native/liblabunrelated.dylib (marker)"
+          ],
+          "runtimesFolders": [],
+          "target": "Publish"
+        }
+      ]
+    }
+  ]
+}

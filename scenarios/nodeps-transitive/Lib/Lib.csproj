@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Library that brings Lab.Main and the NoDeps override; the app references only this project. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
     <LabLibrary>true</LabLibrary>
     <AssemblyName>LabLib</AssemblyName>
   </PropertyGroup>

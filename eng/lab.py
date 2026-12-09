@@ -19,6 +19,7 @@ import difflib
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -80,12 +81,15 @@ def cmd_packages() -> int:
     for d in GPF.glob("lab.*"):
         shutil.rmtree(d, ignore_errors=True)
     FEED.mkdir(parents=True, exist_ok=True)
-    p = run(["dotnet", "pack", "packages/Lab.Packages.slnx", "-c", "Release", "-o", str(FEED), "-nologo",
-             f"-bl:{ART / 'logs' / 'pack.binlog'}"], log_file=ART / "logs" / "pack.log")
-    print(p.stdout[-4000:], p.stderr[-2000:])
-    if p.returncode != 0:
-        log("dotnet pack failed")
-        return p.returncode
+    # 1.0.0 = stock packages (no MSBuild logic); 2.0.0 = same payload plus the buildTransitive prototype.
+    for ver, extra in (("1.0.0", []), ("2.0.0", ["-p:LabNativeAssetsPolicy=true"])):
+        p = run(["dotnet", "pack", "packages/Lab.Packages.slnx", "-c", "Release", "-o", str(FEED), "-nologo",
+                 f"-p:Version={ver}", *extra, f"-bl:{ART / 'logs' / f'pack-{ver}.binlog'}"],
+                log_file=ART / "logs" / f"pack-{ver}.log")
+        print(p.stdout[-3000:], p.stderr[-2000:])
+        if p.returncode != 0:
+            log(f"dotnet pack {ver} failed")
+            return p.returncode
     manifest = {"files": {}, "packages": {}}
     for nupkg in sorted(FEED.glob("*.nupkg")):
         with zipfile.ZipFile(nupkg) as z:
@@ -107,7 +111,7 @@ def cmd_packages() -> int:
 
 def provenance(manifest, digest: str) -> str:
     hits = manifest["files"].get(digest)
-    return " | ".join(h.split("/", 1)[0] + ":" + h.split(":", 1)[1] for h in hits) if hits else f"UNKNOWN sha256={digest[:16]}"
+    return " | ".join(dict.fromkeys(h.split("/", 1)[0] + ":" + h.split(":", 1)[1] for h in hits)) if hits else f"UNKNOWN sha256={digest[:16]}"
 
 
 def read_blocks(path: Path):
@@ -179,7 +183,8 @@ def execute(manifest, folder: Path, block, logs: Path, tag: str):
     exe = folder / ("LabApp.exe" if os.name == "nt" else "LabApp")
     if exe.exists():
         execs.append(("apphost", [str(exe)]))
-    if block.get("SelfContained") != "true" and (folder / "LabApp.dll").exists():
+    pt = (block.get("PlatformTarget") or "").lower()
+    if block.get("SelfContained") != "true" and pt in ("", "anycpu", HOST_ARCH) and (folder / "LabApp.dll").exists():
         execs.append(("dotnet LabApp.dll", ["dotnet", str(folder / "LabApp.dll")]))
     results = []
     for how, cmd in execs:
@@ -189,6 +194,9 @@ def execute(manifest, folder: Path, block, logs: Path, tag: str):
 
 
 # ----------------------------------------------------------------------------- scenarios
+
+HOST_ARCH = {"x86_64": "x64", "amd64": "x64", "arm64": "arm64", "aarch64": "arm64", "x86": "x86"}.get(platform.machine().lower(), "")
+
 
 def host_rid() -> str:
     p = run(["dotnet", "msbuild", "scenarios/build-no-rid/build-no-rid.csproj", "-getProperty:NETCoreSdkRuntimeIdentifier"])
@@ -210,7 +218,8 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
     metrics = {"outputs": []}
     seen = 0
     for i, args in enumerate(spec["steps"], 1):
-        args = [a.replace("{host}", host).replace("{cross}", cross) for a in args]
+        out = Path(os.path.relpath(art / name / "out", sdir)).as_posix()  # relative to the project, like MSBuild
+        args = [a.replace("{host}", host).replace("{cross}", cross).replace("{out}", out) for a in args]
         verb = args[0]
         target = ["--project", rel(proj)] if verb == "run" else [rel(proj)]
         extra = [] if version == DEFAULT_VERSION else [f"-p:LabPackageVersion={version}"]
@@ -230,11 +239,15 @@ def run_scenario(name: str, host: str, version: str, manifest, out_root: Path):
                  "UseAppHost": b.get("UseAppHost"), "PlatformTarget": b.get("PlatformTarget"), "Configuration": b.get("Configuration")}
             files, m = inspect_output(manifest, folder, kind == "Build") if folder.exists() else ({"missing": True}, {})
             o.update(files)
-            runnable = rid in ("", host)
+            pt = (b.get("PlatformTarget") or "").lower()
+            arch = host.rsplit("-", 1)[1]
+            # x86 on win-x64 runs only through the apphost with an x86 runtime (DOTNET_ROOT_X86).
+            arch_ok = pt in ("", "anycpu", arch) or (pt == "x86" and host == "win-x64" and bool(os.environ.get("DOTNET_ROOT_X86")))
+            runnable = rid in ("", host) and arch_ok
             if verb == "run":
                 o["execution"] = "via dotnet run (see step.run)"
             elif not runnable:
-                o["execution"] = f"not-runnable (target {rid} on host {host}); file check only"
+                o["execution"] = f"not-runnable (target {rid or 'portable'}/{pt or 'anycpu'} on host {host}); file check only"
             elif folder.exists():
                 o["executions"] = execute(manifest, folder, b, logs, f"step{i}-{j}")
             step["outputs"].append(o)
@@ -269,6 +282,42 @@ def compare(expected_path: Path, observed):
     return "MISMATCH", "\n".join(difflib.unified_diff(a, b, "expected", "observed", lineterm=""))
 
 
+def native_set(o):
+    out = set()
+    for n in o.get("natives", []):
+        prov = n.split(" <- ", 1)[1].split(" | ")[0]
+        pkg, path = prov.split(":", 1)
+        out.add(f"{pkg}:{path.split('/')[1]}")
+    return out
+
+
+def check_sets(spec, snap, host, version, manifest):
+    """Gate: exact native set ("Package:runtimes folder") per output, from scenario.json nativeSets."""
+    sets = spec.get("nativeSets", {}).get(version)
+    exp_all = None if sets is None else sets.get(host, sets.get("*"))
+    if exp_all is None:
+        return None, ""
+    folders = {}
+    for hits in manifest["files"].values():
+        for h in hits:
+            pkg, path = h.split("/", 1)[0], h.split(":", 1)[1]
+            if path.startswith("runtimes/"):
+                folders.setdefault(pkg, set()).add(path.split("/")[1])
+    outs = [o for st in snap["steps"] for o in st["outputs"]]
+    errs = []
+    if len(outs) != len(exp_all):
+        errs.append(f"expected {len(exp_all)} outputs, observed {len(outs)}")
+    for i, (o, exp) in enumerate(zip(outs, exp_all), 1):
+        want = set()
+        for e in exp:
+            pkg, f = e.split(":", 1)
+            want |= {f"{pkg}:{x}" for x in folders.get(pkg, ())} if f == "*" else {e}
+        got = native_set(o)
+        if got != want:
+            errs.append(f"output {i} ({o['target']} {o['folder']}): missing {sorted(want - got)} extra {sorted(got - want)}")
+    return not errs, "\n".join(errs)
+
+
 def exec_summary(o):
     if "executions" not in o:
         return o.get("execution", "")
@@ -288,6 +337,9 @@ def cmd_run(names, version: str) -> int:
     manifest = json.loads(MANIFEST.read_text())
     host = host_rid()
     label = "stock" if version == DEFAULT_VERSION else f"v{version}"
+    extra = os.environ.get("LAB_LABEL", "")  # e.g. sdk8: separate results, no expected-file comparison
+    if extra:
+        label += f"-{extra}"
     out_root = ART / "results" / label / host
     (out_root / "observed").mkdir(parents=True, exist_ok=True)
     names = names or sorted(p.name for p in SCEN.iterdir() if (p / "scenario.json").exists())
@@ -297,14 +349,23 @@ def cmd_run(names, version: str) -> int:
         log(f"scenario {name}")
         spec, snap = run_scenario(name, host, version, manifest, out_root)
         (out_root / "observed" / f"{name}.json").write_text(json.dumps(snap, indent=2, sort_keys=True) + "\n")
-        suffix = "" if version == DEFAULT_VERSION else f".v{version}"
+        suffix = ("" if version == DEFAULT_VERSION else f".v{version}") + (f".{extra}" if extra else "")
         status, diff = compare(SCEN / name / "expected" / f"{host}{suffix}.json", snap)
-        failed += status == "MISMATCH"
-        log(f"  -> {status}")
+        ok, set_err = check_sets(spec, snap, host, version, manifest)
+        xfail = spec.get("knownSetFailures", {}).get(extra)  # declared per LAB_LABEL, e.g. SDK tasks missing on sdk9
+        if ok is not None:
+            if not ok:
+                status, diff = ("SET-XFAIL" if xfail else "SET-FAIL"), set_err + ("\n" + diff if diff else "")
+            elif xfail:
+                status = "SET-XPASS"
+        failed += status in ("MISMATCH", "SET-FAIL", "SET-XPASS")
+        log(f"  -> {status}" + ("" if ok is None else f" (native-set gate {'pass' if ok else 'FAIL'})"))
         if diff:
             print(diff)
         rows.append((name, status))
         md += [f"## {name}: {spec['title']} ({status})", ""]
+        if ok is not None:
+            md += [f"Native-set gate: {'pass' if ok else 'FAIL'}" + (f" (expected failure: {xfail})" if xfail else ""), ""]
         for c in spec.get("claims", []):
             md.append(f"- claim [{c['source']}]: {c['text']}")
         md += ["", "| step | command | exit | output | RID | natives | bytes | runtimes/ | execution |", "|---|---|---|---|---|---|---|---|---|"]

@@ -1,0 +1,237 @@
+<Project>
+  <!--
+    Package-owned native asset policy (prototype; packed into the 2.0.0 packages only).
+    Each package that has natives ships this file as buildTransitive/Lab.NativeAssets.targets next to
+    its own buildTransitive/<PackageId>.targets, which declares LabNativePackage/LabNativeRidMap items
+    and imports this file once.
+
+    SDK surface relied on (no SDK changes, nothing required from the app):
+      - Target ResolvePackageAssets (AfterTargets hook) and its outputs RuntimeTargetsCopyLocalItems
+        (no RuntimeIdentifier) and NativeCopyLocalItems (RuntimeIdentifier set). GenerateDepsFile and
+        ResolveLockFileCopyLocalFiles read these same items later, so deps.json follows the filter.
+      - Item metadata NuGetPackageId, RuntimeIdentifier, DestinationSubPath, PathInPackage.
+      - Properties RuntimeIdentifier, NETCoreSdkRuntimeIdentifier, PlatformTarget, _IsPublishing (set by
+        the dotnet publish CLI), NETCoreSdkVersion and BundledRuntimeIdentifierGraphFile (A1 only).
+      - A1 only: the undocumented SDK 10+ task Microsoft.NET.Build.Tasks.PickBestRid.
+
+    Policy:
+      - RuntimeIdentifier set (-r X or project RID): the SDK already picked one variant; no filter.
+      - Publish without RID (portable): keep everything (stock behavior), unless
+        LabNativeRuntimeIdentifiers is set (opt in): then keep each listed RID's best folder, per package.
+        The opt-in does not affect build/run, so dotnet run keeps working on any host.
+      - Build/run without RID: LabNativeBuildAssets = host (default) or all. host is
+        NETCoreSdkRuntimeIdentifier; on Windows with AnyCPU or no PlatformTarget, every Windows
+        architecture; an explicit PlatformTarget maps to <host OS>-<arch>.
+      - LabNativeFilter=false: opt out of filtering everywhere (the override still applies).
+      - A requested RID missing from a package's table keeps all of that package (keep more, never break).
+      - LabNativeOverride: an override package's file replaces the replaced package's file at the same
+        path. With a RuntimeIdentifier it replaces only when both came from the same runtimes/<rid>.
+  -->
+  <PropertyGroup>
+    <_LabNativeAssetsImported>true</_LabNativeAssetsImported>
+    <LabNativeBuildAssets Condition="'$(LabNativeBuildAssets)' == ''">host</LabNativeBuildAssets>
+    <LabNativeFilterImplementation Condition="'$(LabNativeFilterImplementation)' == ''">table</LabNativeFilterImplementation>
+    <_LabNativeSteps>_LabNativeFilter;_LabNativeOverride</_LabNativeSteps>
+    <_LabNativeSteps Condition="'$(LabNativeOverrideFirst)' == 'true'">_LabNativeOverride;_LabNativeFilter</_LabNativeSteps>
+  </PropertyGroup>
+
+  <Target Name="LabNativeAssets" AfterTargets="ResolvePackageAssets" DependsOnTargets="$(_LabNativeSteps);_LabNativeState" />
+
+  <!-- GenerateBuildDependencyFile is incremental on the assets file and MSBuildAllProjects only, so a
+       changed native selection (e.g. after an opt-in publish into the same bin) would keep a stale
+       deps.json. Record the selection in a file that is rewritten only when it changes. -->
+  <Target Name="_LabNativeState" Condition="'$(IntermediateOutputPath)' != ''">
+    <PropertyGroup>
+      <_LabNativeStateFile>$(IntermediateOutputPath)$(MSBuildProjectName).labnative.state</_LabNativeStateFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_LabNativeStateFile)" Lines="@(RuntimeTargetsCopyLocalItems->'%(NuGetPackageId):%(PathInPackage)');@(NativeCopyLocalItems->'%(NuGetPackageId):%(PathInPackage)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <PropertyGroup>
+      <MSBuildAllProjects>$(MSBuildAllProjects);$(_LabNativeStateFile)</MSBuildAllProjects>
+    </PropertyGroup>
+    <ItemGroup>
+      <FileWrites Include="$(_LabNativeStateFile)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_LabNativeRequestedRids">
+    <PropertyGroup>
+      <_LabNativeReason />
+      <_LabNativeRids />
+      <_LabHostOs>$(NETCoreSdkRuntimeIdentifier.Substring(0, $(NETCoreSdkRuntimeIdentifier.LastIndexOf('-'))))</_LabHostOs>
+      <_LabPlatform>$(PlatformTarget.ToLowerInvariant())</_LabPlatform>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+      <_LabNativeReason>RuntimeIdentifier=$(RuntimeIdentifier) (SDK selection)</_LabNativeReason>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(LabNativeFilter)' == 'false'">
+      <_LabNativeReason>LabNativeFilter=false (opt out, keep all)</_LabNativeReason>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(_IsPublishing)' == 'true' and '$(LabNativeRuntimeIdentifiers)' != ''">
+      <_LabNativeReason>portable publish, LabNativeRuntimeIdentifiers</_LabNativeReason>
+      <_LabNativeRids>$(LabNativeRuntimeIdentifiers)</_LabNativeRids>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(_IsPublishing)' == 'true'">
+      <_LabNativeReason>portable publish (keep all)</_LabNativeReason>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == '' and '$(LabNativeBuildAssets)' == 'all'">
+      <_LabNativeReason>LabNativeBuildAssets=all (keep all)</_LabNativeReason>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_LabNativeReason)' == ''">
+      <_LabNativeReason>host build</_LabNativeReason>
+      <_LabNativeRids>$(NETCoreSdkRuntimeIdentifier)</_LabNativeRids>
+      <_LabNativeRids Condition="'$(_LabHostOs)' == 'win' and ('$(_LabPlatform)' == '' or '$(_LabPlatform)' == 'anycpu')">win-x86;win-x64;win-arm64</_LabNativeRids>
+      <_LabNativeRids Condition="'$(_LabPlatform)' != '' and '$(_LabPlatform)' != 'anycpu'">$(_LabHostOs)-$(_LabPlatform)</_LabNativeRids>
+    </PropertyGroup>
+    <ItemGroup>
+      <_LabReqRid Include="$(_LabNativeRids)" />
+      <_LabCrossTmp Include="@(_LabReqRid)" Package="%(LabNativePackage.Identity)" />
+      <_LabCross Include="@(_LabCrossTmp->'%(Package)|%(Identity)')" />
+      <_LabCross Rid="$([System.String]::Copy('%(Identity)').Split('|')[1])" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Keep set: one _LabNativeKeepDetail item per (package, requested RID) with the folder that package
+    resolves for that RID. Two interchangeable implementations follow.
+  -->
+
+  <!-- A2: package-owned static table (LabNativeRidMap: RID -> best folder). Works on any SDK. -->
+  <Target Name="_LabNativeKeepTable" DependsOnTargets="_LabNativeRequestedRids"
+          Condition="'$(LabNativeFilterImplementation)' == 'table' and '$(_LabNativeRids)' != ''">
+    <ItemGroup>
+      <_LabMapKey Include="@(LabNativeRidMap->'%(Package)|%(Identity)')" />
+      <_LabMapKey Rid="$([System.String]::Copy('%(Identity)').Split('|')[1])" />
+      <_LabUnknown Include="@(_LabCross)" Exclude="@(_LabMapKey)" />
+      <_LabMiss Include="@(_LabMapKey)" Exclude="@(_LabCross)" />
+      <_LabHit Include="@(_LabMapKey)" Exclude="@(_LabMiss)" />
+      <_LabNativeKeepDetail Include="@(_LabHit->'%(Package)|%(Rid)|%(Folder)')" Condition="'%(Folder)' != ''" />
+      <_LabNativeKeepAllPackage Include="@(_LabUnknown->'%(Package)')" />
+    </ItemGroup>
+  </Target>
+
+  <!-- A1: undocumented SDK 10+ task PickBestRid over the bundled RID graph; older SDKs keep everything. -->
+  <Target Name="_LabNativeKeepSdk" DependsOnTargets="_LabNativeRequestedRids"
+          Condition="'$(LabNativeFilterImplementation)' == 'sdk' and '$(_LabNativeRids)' != ''">
+    <PropertyGroup>
+      <_LabHasPickBestRid Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion.Split(`-`)[0])', '10.0')) and Exists('$(BundledRuntimeIdentifierGraphFile)')">true</_LabHasPickBestRid>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_LabHasPickBestRid)' != 'true'">
+      <_LabNativeKeepAllPackage Include="@(LabNativePackage)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_LabNativePickBest" Outputs="%(_LabCross.Identity)" DependsOnTargets="_LabNativeKeepSdk"
+          Condition="'$(_LabHasPickBestRid)' == 'true'">
+    <PropertyGroup>
+      <_LabPkg>@(_LabCross->'%(Package)')</_LabPkg>
+      <_LabRid>@(_LabCross->'%(Rid)')</_LabRid>
+      <_LabMatch />
+    </PropertyGroup>
+    <ItemGroup>
+      <_LabSup Remove="@(_LabSup)" />
+      <_LabSupAll Remove="@(_LabSupAll)" />
+      <_LabSupAll Include="@(RuntimeTargetsCopyLocalItems)" Condition="'%(NuGetPackageId)' == '$(_LabPkg)'" />
+      <_LabSup Include="@(_LabSupAll->'%(RuntimeIdentifier)'->Distinct())" />
+      <!-- PickBestRid fails (NETSDK1232) when nothing matches; every RID falls back to any, so any means no folder. -->
+      <_LabSup Include="any" Condition="'@(_LabSup)' != ''" />
+    </ItemGroup>
+    <PickBestRid RuntimeGraphPath="$(BundledRuntimeIdentifierGraphFile)" TargetRid="$(_LabRid)" SupportedRids="@(_LabSup)" Condition="'@(_LabSup)' != ''">
+      <Output TaskParameter="MatchingRid" PropertyName="_LabMatch" />
+    </PickBestRid>
+    <ItemGroup Condition="'$(_LabMatch)' != '' and '$(_LabMatch)' != 'any'">
+      <_LabNativeKeepDetail Include="$(_LabPkg)|$(_LabRid)|$(_LabMatch)" Package="$(_LabPkg)" Rid="$(_LabRid)" Folder="$(_LabMatch)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Override pruning: for a requested RID where the override package only matched a more general folder
+    than the replaced package (e.g. linux-arm64 vs linux-musl-arm64), keep the replaced package's
+    more specific file and drop the override's folder, so a RID never gets a mix of the two.
+  -->
+  <Target Name="_LabNativeKeepPrune" DependsOnTargets="_LabNativeKeepTable;_LabNativeKeepSdk;_LabNativePickBest">
+    <ItemGroup>
+      <_LabOvrPkgP Include="@(LabNativeOverride)" />
+      <_LabOvrPkgP Package="%(Identity)" />
+      <_LabReplPkgP Include="@(LabNativeOverride->'%(Replaces)')" />
+      <_LabReplPkgP Package="%(Identity)" />
+      <_LabOKNot Include="@(_LabNativeKeepDetail)" />
+      <_LabOKNot Remove="@(_LabOvrPkgP)" MatchOnMetadata="Package" />
+      <_LabOK Include="@(_LabNativeKeepDetail)" Exclude="@(_LabOKNot)" />
+      <_LabPKNot Include="@(_LabNativeKeepDetail)" />
+      <_LabPKNot Remove="@(_LabReplPkgP)" MatchOnMetadata="Package" />
+      <_LabPK Include="@(_LabNativeKeepDetail)" Exclude="@(_LabPKNot)" />
+      <_LabOK LabPair="%(Rid)|%(Folder)" />
+      <_LabPK LabPair="%(Rid)|%(Folder)" />
+      <_LabOKAlone Include="@(_LabOK)" />
+      <_LabOKAlone Remove="@(_LabPK)" MatchOnMetadata="Rid" />
+      <_LabOKShared Include="@(_LabOK)" Exclude="@(_LabOKAlone)" />
+      <_LabOKDiff Include="@(_LabOKShared)" />
+      <_LabOKDiff Remove="@(_LabPK)" MatchOnMetadata="LabPair" />
+      <_LabNativeKeepDetail Remove="@(_LabOKDiff)" />
+      <_LabNativeKeep Include="@(_LabNativeKeepDetail->'%(Package)|%(Folder)'->Distinct())" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_LabNativeFilter" DependsOnTargets="_LabNativeRequestedRids;_LabNativeKeepPrune">
+    <ItemGroup Condition="'$(_LabNativeRids)' != ''">
+      <_LabFilteredPackage Include="@(LabNativePackage)" Exclude="@(_LabNativeKeepAllPackage)" />
+      <_LabFilteredPackage NuGetPackageId="%(Identity)" />
+      <_LabOthers Include="@(RuntimeTargetsCopyLocalItems)" />
+      <_LabOthers Remove="@(_LabFilteredPackage)" MatchOnMetadata="NuGetPackageId" />
+      <_LabCandidate Include="@(RuntimeTargetsCopyLocalItems)" Exclude="@(_LabOthers)" />
+      <_LabCandidate LabKey="%(NuGetPackageId)|%(RuntimeIdentifier)" />
+      <_LabKeepKey Include="@(_LabNativeKeep)" />
+      <_LabKeepKey LabKey="%(Identity)" />
+      <_LabDrop Include="@(_LabCandidate)" />
+      <_LabDrop Remove="@(_LabKeepKey)" MatchOnMetadata="LabKey" />
+      <RuntimeTargetsCopyLocalItems Remove="@(_LabDrop)" />
+    </ItemGroup>
+    <Message Importance="high" Text="LabNativeAssets: $(_LabNativeReason) rids=[$(_LabNativeRids)] impl=$(LabNativeFilterImplementation) keep=[@(_LabNativeKeep)] pruned=[@(_LabOKDiff)] keepAll=[@(_LabNativeKeepAllPackage)] removed=@(_LabDrop->Count())" />
+  </Target>
+
+  <Target Name="_LabNativeOverride" Condition="'@(LabNativeOverride)' != ''">
+    <ItemGroup>
+      <_LabOvrPkg Include="@(LabNativeOverride)" />
+      <_LabOvrPkg NuGetPackageId="%(Identity)" />
+      <_LabReplPkg Include="@(LabNativeOverride->'%(Replaces)')" />
+      <_LabReplPkg NuGetPackageId="%(Identity)" />
+
+      <!-- No RuntimeIdentifier: both packages produce runtimes/<rid>/native/<file>; drop the replaced one. -->
+      <_LabOvr Include="@(RuntimeTargetsCopyLocalItems)" />
+      <_LabOvrNot Include="@(_LabOvr)" />
+      <_LabOvrNot Remove="@(_LabOvrPkg)" MatchOnMetadata="NuGetPackageId" />
+      <_LabOvr Remove="@(_LabOvrNot)" />
+      <_LabRepl Include="@(RuntimeTargetsCopyLocalItems)" />
+      <_LabReplNot Include="@(_LabRepl)" />
+      <_LabReplNot Remove="@(_LabReplPkg)" MatchOnMetadata="NuGetPackageId" />
+      <_LabRepl Remove="@(_LabReplNot)" />
+      <_LabReplKeep Include="@(_LabRepl)" />
+      <_LabReplKeep Remove="@(_LabOvr)" MatchOnMetadata="DestinationSubPath" />
+      <_LabReplDrop Include="@(_LabRepl)" Exclude="@(_LabReplKeep)" />
+      <RuntimeTargetsCopyLocalItems Remove="@(_LabReplDrop)" />
+
+      <!-- RuntimeIdentifier set: files are flattened to <file>; compare the runtimes/<rid> they came from. -->
+      <_LabNOvr Include="@(NativeCopyLocalItems)" />
+      <_LabNOvrNot Include="@(_LabNOvr)" />
+      <_LabNOvrNot Remove="@(_LabOvrPkg)" MatchOnMetadata="NuGetPackageId" />
+      <_LabNOvr Remove="@(_LabNOvrNot)" />
+      <_LabNOvr LabKey="%(DestinationSubPath)|$([System.String]::Copy('%(PathInPackage)').Split('/')[1])" />
+      <_LabNRepl Include="@(NativeCopyLocalItems)" />
+      <_LabNReplNot Include="@(_LabNRepl)" />
+      <_LabNReplNot Remove="@(_LabReplPkg)" MatchOnMetadata="NuGetPackageId" />
+      <_LabNRepl Remove="@(_LabNReplNot)" />
+      <_LabNRepl LabKey="%(DestinationSubPath)|$([System.String]::Copy('%(PathInPackage)').Split('/')[1])" />
+      <!-- Same file from the same RID folder: the override wins. -->
+      <_LabNReplOther Include="@(_LabNRepl)" />
+      <_LabNReplOther Remove="@(_LabNOvr)" MatchOnMetadata="LabKey" />
+      <_LabNReplDrop Include="@(_LabNRepl)" Exclude="@(_LabNReplOther)" />
+      <!-- Same file from different RID folders: the override only matched a more general RID; keep the regular one. -->
+      <_LabNOvrNoClash Include="@(_LabNOvr)" />
+      <_LabNOvrNoClash Remove="@(_LabNReplOther)" MatchOnMetadata="DestinationSubPath" />
+      <_LabNOvrDrop Include="@(_LabNOvr)" Exclude="@(_LabNOvrNoClash)" />
+      <NativeCopyLocalItems Remove="@(_LabNReplDrop);@(_LabNOvrDrop)" />
+      <_LabOvrDropped Include="@(_LabReplDrop->'%(NuGetPackageId):%(PathInPackage)');@(_LabNReplDrop->'%(NuGetPackageId):%(PathInPackage)');@(_LabNOvrDrop->'%(NuGetPackageId):%(PathInPackage)')" />
+    </ItemGroup>
+    <Message Importance="high" Text="LabNativeOverride: dropped [@(_LabOvrDropped)]" />
+  </Target>
+</Project>

@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 19750,
+    "labPackageDownloadBytes": 19539,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/publish-rids-plural/bin/Release/net10.0",
         "nativeBytes": 52016,
         "nativeCount": 18,
-        "outputBytes": 95524,
+        "outputBytes": 95428,
         "rid": "",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/1.0.0/publish-rids-plural/bin/Release/net10.0/publish",
         "nativeBytes": 52016,
         "nativeCount": 18,
-        "outputBytes": 95524,
+        "outputBytes": 95428,
         "rid": "",
         "step": 1,
         "target": "Publish"

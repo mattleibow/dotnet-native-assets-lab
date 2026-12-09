@@ -12,5 +12,57 @@
       "source": "known-sdk10.0.401",
       "text": "CLI -r wins over the project RID; only the target's variant is copied."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "osx-arm64": [
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ],
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ]
+      ],
+      "linux-x64": [
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ],
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ]
+      ],
+      "linux-musl-x64": [
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ],
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ]
+      ],
+      "win-x64": [
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ],
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:osx-arm64"
+        ]
+      ]
+    }
+  }
 }

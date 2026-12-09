@@ -1,0 +1,89 @@
+{
+  "title": "RID-less build with PlatformTarget x64, x86 and arm64 (no apphost)",
+  "steps": [
+    [
+      "build",
+      "-p:PlatformTarget=x64",
+      "-p:OutDir={out}/x64/"
+    ],
+    [
+      "build",
+      "-p:PlatformTarget=x86",
+      "-p:OutDir={out}/x86/"
+    ],
+    [
+      "build",
+      "-p:PlatformTarget=arm64",
+      "-p:OutDir={out}/arm64/"
+    ]
+  ],
+  "claims": [],
+  "nativeSets": {
+    "2.0.0": {
+      "osx-arm64": [
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "linux-x64": [
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:linux-arm64",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "linux-musl-x64": [
+        [
+          "Lab.Native:linux-musl-x64",
+          "Lab.Sibling:linux-musl-x64",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "win-x64": [
+        [
+          "Lab.Native:win-x64",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:win-x86",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:win-arm64",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  }
+}

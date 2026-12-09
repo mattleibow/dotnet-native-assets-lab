@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Single-file: natives stay next to the bundle by default. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

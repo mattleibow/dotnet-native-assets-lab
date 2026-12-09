@@ -12,5 +12,21 @@
       "source": "expected",
       "text": "linux-musl-x64 selects the musl variant; linux-x64 is only a fallback when musl is absent."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native:linux-musl-x64",
+          "Lab.Sibling:linux-musl-x64",
+          "Lab.Unrelated:linux-musl-x64"
+        ],
+        [
+          "Lab.Native:linux-musl-x64",
+          "Lab.Sibling:linux-musl-x64",
+          "Lab.Unrelated:linux-musl-x64"
+        ]
+      ]
+    }
+  }
 }

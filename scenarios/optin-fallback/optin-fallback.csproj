@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Opt-in RIDs that exercise RID fallback (musl, bionic, osx-arm64 -> osx) together with the NoDeps override. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(LabTargetFramework)</TargetFramework>
+    <LabNativeRuntimeIdentifiers>linux-musl-arm64;linux-bionic-x64;osx-arm64;win-arm64</LabNativeRuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lab.Main" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Native.NoDeps" Version="$(LabPackageVersion)" />
+    <PackageReference Include="Lab.Unrelated" Version="$(LabPackageVersion)" />
+  </ItemGroup>
+</Project>

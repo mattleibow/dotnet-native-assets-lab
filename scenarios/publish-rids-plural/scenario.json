@@ -11,5 +11,21 @@
       "source": "known-sdk10.0.401",
       "text": "Publish does not enumerate RuntimeIdentifiers: one portable output with every variant, not only the listed RIDs."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  }
 }

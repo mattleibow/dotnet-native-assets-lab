@@ -12,5 +12,21 @@
       "source": "expected",
       "text": "glibc linux-x64 output never contains a musl or bionic variant."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ],
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:linux-x64"
+        ]
+      ]
+    }
+  }
 }

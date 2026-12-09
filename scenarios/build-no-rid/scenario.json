@@ -10,5 +10,39 @@
       "source": "known-sdk10.0.401",
       "text": "No RID copies every resolved native variant under runtimes/<rid>/native."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "osx-arm64": [
+        [
+          "Lab.Native:osx",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "linux-x64": [
+        [
+          "Lab.Native:linux-x64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "linux-musl-x64": [
+        [
+          "Lab.Native:linux-musl-x64",
+          "Lab.Sibling:linux-musl-x64",
+          "Lab.Unrelated:*"
+        ]
+      ],
+      "win-x64": [
+        [
+          "Lab.Native:win-arm64",
+          "Lab.Native:win-x64",
+          "Lab.Native:win-x86",
+          "Lab.Sibling:win-x64",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  }
 }

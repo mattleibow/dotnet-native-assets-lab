@@ -1,13 +1,13 @@
 {
   "host": "osx-arm64",
   "metrics": {
-    "labPackageDownloadBytes": 19750,
+    "labPackageDownloadBytes": 19539,
     "outputs": [
       {
         "folder": "artifacts/scenarios/1.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64",
         "nativeBytes": 329,
         "nativeCount": 3,
-        "outputBytes": 118945,
+        "outputBytes": 118849,
         "rid": "linux-musl-x64",
         "step": 1,
         "target": "Build"
@@ -16,7 +16,7 @@
         "folder": "artifacts/scenarios/1.0.0/publish-linux-musl-x64/bin/Release/net10.0/linux-musl-x64/publish",
         "nativeBytes": 329,
         "nativeCount": 3,
-        "outputBytes": 118945,
+        "outputBytes": 118849,
         "rid": "linux-musl-x64",
         "step": 1,
         "target": "Publish"

@@ -1,0 +1,87 @@
+{
+  "title": "Opt-in with fallback RIDs and NoDeps: table, override-first and SDK-task implementations agree",
+  "steps": [
+    [
+      "publish",
+      "-p:UseAppHost=false",
+      "-p:PublishDir={out}/table/"
+    ],
+    [
+      "publish",
+      "-p:UseAppHost=false",
+      "-p:LabNativeOverrideFirst=true",
+      "-p:PublishDir={out}/override-first/"
+    ],
+    [
+      "publish",
+      "-p:UseAppHost=false",
+      "-p:LabNativeFilterImplementation=sdk",
+      "-p:PublishDir={out}/sdk/"
+    ]
+  ],
+  "claims": [],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native.NoDeps:linux-x64",
+          "Lab.Native:linux-musl-arm64",
+          "Lab.Native:osx",
+          "Lab.Native:win-arm64",
+          "Lab.Sibling:linux-x64",
+          "Lab.Sibling:osx",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  },
+  "knownSetFailures": {
+    "sdk8": "LabNativeFilterImplementation=sdk uses the SDK's PickBestRid task, which exists only on SDK 10+; older SDKs keep every native (outputs 5-6).",
+    "sdk9": "LabNativeFilterImplementation=sdk uses the SDK's PickBestRid task, which exists only on SDK 10+; older SDKs keep every native (outputs 5-6)."
+  }
+}

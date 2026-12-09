@@ -11,5 +11,21 @@
       "source": "known-sdk10.0.401",
       "text": "Portable publish keeps every runtimes/<rid>/native variant."
     }
-  ]
+  ],
+  "nativeSets": {
+    "2.0.0": {
+      "*": [
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ],
+        [
+          "Lab.Native:*",
+          "Lab.Sibling:*",
+          "Lab.Unrelated:*"
+        ]
+      ]
+    }
+  }
 }
